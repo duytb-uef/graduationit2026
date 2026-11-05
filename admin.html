@@ -3225,17 +3225,52 @@
       showToast('Đã tạo ' + guests.length + ' card vé.', 'success');
     }
 
+    async function renderTicketCardHighRes(sourceCard) {
+      const image = sourceCard.querySelector('img');
+      if (image && !image.complete) await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
+      if (image?.decode) { try { await image.decode(); } catch (_) { } }
+
+      const exportCard = sourceCard.cloneNode(true);
+      exportCard.removeAttribute('id');
+      exportCard.style.width = '1536px';
+      exportCard.style.height = '1024px';
+      exportCard.style.maxWidth = 'none';
+      exportCard.style.aspectRatio = 'auto';
+      exportCard.style.margin = '0';
+      exportCard.style.borderRadius = '0';
+      const exportName = exportCard.querySelector('.ticket-template-name-admin');
+      if (exportName) {
+        exportName.style.fontSize = '19.2px';
+        exportName.style.minWidth = '0';
+        exportName.style.boxSizing = 'border-box';
+        exportName.style.letterSpacing = '0';
+        exportName.style.whiteSpace = 'nowrap';
+        exportName.style.overflow = 'hidden';
+      }
+      const holder = document.createElement('div');
+      holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:1536px;height:1024px;overflow:hidden;z-index:-1;';
+      holder.appendChild(exportCard);
+      document.body.appendChild(holder);
+      try {
+        const canvas = await html2canvas(exportCard, {
+          scale: 3, width: 1536, height: 1024, windowWidth: 1600,
+          useCORS: true, allowTaint: false, backgroundColor: '#fff8e9', logging: false
+        });
+        return await new Promise((resolve, reject) =>
+          canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Không tạo được PNG')))
+        );
+      } finally {
+        holder.remove();
+      }
+    }
+
     async function downloadTicketCardElement(card, guestName, index) {
       if (!card || !window.html2canvas) {
         showToast('Không thể tạo card. Hãy tải lại trang và thử lại.', 'error');
         return;
       }
       try {
-        const image = card.querySelector('img');
-        if (image && !image.complete) await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
-        if (image?.decode) { try { await image.decode(); } catch (_) { } }
-        const canvas = await html2canvas(card, { scale: 2, useCORS: true, backgroundColor: '#fff8e9', logging: false });
-        const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Không tạo được PNG'))));
+        const blob = await renderTicketCardHighRes(card);
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
@@ -3263,11 +3298,7 @@
         const cards = [...preview.querySelectorAll('.ticket-template-card-admin')];
         const zip = new JSZip();
         for (let i = 0; i < cards.length; i++) {
-          const image = cards[i].querySelector('img');
-          if (image && !image.complete) await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
-          if (image?.decode) { try { await image.decode(); } catch (_) { } }
-          const canvas = await html2canvas(cards[i], { scale: 2, useCORS: true, backgroundColor: '#fff8e9', logging: false });
-          const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Không tạo được PNG'))));
+          const blob = await renderTicketCardHighRes(cards[i]);
           zip.file('ve-' + String(i + 1).padStart(3, '0') + '-' + ticketFileSlug(guests[i].name) + '.png', blob);
           button.textContent = 'Đang tạo ' + (i + 1) + '/' + cards.length + '...';
         }

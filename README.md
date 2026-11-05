@@ -38,6 +38,8 @@ Các chức năng lưu trữ dữ liệu sử dụng **Supabase**. Khả năng �
 - Phục vụ việc xem và quản lý dữ liệu khách mời/lời chúc theo các chức năng đã triển khai.
 - Có các chức năng tạo hình ảnh phục vụ chia sẻ.
 - Hỗ trợ tạo **Memory Album** để lưu giữ lời chúc và kỷ niệm tốt nghiệp.
+- Hỗ trợ tạo thẻ vé khách mời từ ảnh nền và tên khách; có thể tải từng thẻ PNG hoặc xuất toàn bộ thẻ thành một tệp ZIP.
+- Khi xuất ZIP, thẻ được vẽ trực tiếp bằng Canvas 2D ở kích thước 1536 × 1024 px; ảnh PNG được đóng gói bằng JSZip ở chế độ `STORE` để tránh nén lại dữ liệu ảnh.
 
 > Lưu ý: Việc một chức năng hoạt động đầy đủ phụ thuộc vào mã nguồn hiện tại, tài nguyên đi kèm và cấu hình Supabase. Cần kiểm thử trên môi trường thực tế trước khi sử dụng chính thức.
 
@@ -51,7 +53,9 @@ Các chức năng lưu trữ dữ liệu sử dụng **Supabase**. Khả năng �
 | Supabase JavaScript SDK | Kết nối dịch vụ cơ sở dữ liệu Supabase |
 | Google Fonts và phông chữ cục bộ | Hiển thị kiểu chữ cho giao diện |
 | QRCode.js | Hỗ trợ tạo mã QR tại các khu vực sử dụng thư viện |
-| html2canvas | Hỗ trợ kết xuất giao diện thành hình ảnh |
+| html2canvas | Kết xuất một số giao diện/thành phần HTML thành hình ảnh (bao gồm luồng tải thẻ riêng lẻ và các chức năng ảnh hiện có) |
+| Canvas 2D API | Vẽ trực tiếp ảnh nền và tên khách để xuất thẻ vé trong luồng xuất ZIP |
+| JSZip | Đóng gói các ảnh thẻ PNG thành một tệp ZIP |
 
 Các thư viện bên ngoài có thể được tải qua CDN nên môi trường chạy cần có kết nối Internet để tải những tài nguyên đó.
 
@@ -153,6 +157,8 @@ Nên kiểm tra tối thiểu các trường hợp sau trên cả máy tính và
 | Không lưu được tên hoặc lời chúc | Kiểm tra cấu hình trong `guest-db.js`, quyền bảng, RLS và lỗi trong Console |
 | Dữ liệu không xuất hiện ở trang quản trị | Kiểm tra kết nối Supabase, điều kiện truy vấn và quyền đọc |
 | Ảnh xuất ra bị thiếu hoặc lỗi | Kiểm tra đường dẫn ảnh, tài nguyên tải từ domain khác, CORS và Console |
+| Xuất ZIP thẻ vé chậm hoặc thất bại | Kiểm tra kết nối CDN của JSZip, ảnh nền thẻ và Console; nên chạy website qua máy chủ HTTP cục bộ thay vì `file://` |
+| Tên trên thẻ vé không đúng kiểu chữ/vị trí | Kiểm tra phông chữ, trình duyệt và đối chiếu ảnh PNG xuất ra với thẻ xem trước trong trang quản trị |
 | Phông chữ không hiển thị đúng | Kiểm tra tệp trong `assets/fonts/`, tên font và đường dẫn được khai báo |
 | Âm thanh không tự phát | Kiểm tra chính sách autoplay của trình duyệt; ưu tiên phát sau thao tác của người dùng |
 | Trang hoạt động khác nhau giữa máy tính và điện thoại | Kiểm tra responsive layout, kích thước màn hình và Console của trình duyệt |

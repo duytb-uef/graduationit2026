@@ -2024,7 +2024,11 @@
       }
 
       .ticket-template-name-admin {
-        font-size: clamp(9px, 2.9vw, 18px)
+        font-size: clamp(8px, 1.25vw, 16px);
+        min-width: 0;
+        box-sizing: border-box;
+        letter-spacing: 0;
+        text-overflow: ellipsis;
       }
     }
   </style>
@@ -2270,6 +2274,7 @@
       font-size: .82rem;
       margin-bottom: 8px;
     }
+
     /* Áp dụng FZ Jaapokki và chữ in hoa cho giao diện admin, không tác động album */
     body,
     body :not(.album-container):not(.album-container *):not(#albumView):not(#albumView *):not(.wish-details):not(.wish-details *) {
@@ -2352,7 +2357,7 @@
       <summary class="memory-album-summary">
         <span>
           <span class="memory-album-title">✦ Graduation Memory Album</span>
-          <span class="memory-album-description">Tạo album lưu giữ lời chúc của tất cả khách mời</span>
+          <span class="memory-album-description">Tạo album lưu giữ lời chúc của khách mời</span>
         </span>
       </summary>
       <div class="memory-album-content">
@@ -2373,6 +2378,26 @@
           <div class="empty">Nhấn “Tạo / cập nhật xem trước” sau khi tải danh sách khách.</div>
         </div>
         <p class="memory-album-note">Album gồm bìa, các trang lời chúc tự chia trang và trang cảm ơn.</p>
+      </div>
+    </details>
+    <details class="memory-album" id="ticketCardsAlbum">
+      <summary class="memory-album-summary">
+        <span>
+          <span class="memory-album-title">✦ Graduation Ticket Cards</span>
+          <span class="memory-album-description">Tạo và xuất toàn bộ card vé</span>
+        </span>
+      </summary>
+      <div class="memory-album-content">
+        <div class="memory-album-controls">
+          <button type="button" class="btn-primary" onclick="buildAllTicketCards()">✦ Tạo / cập nhật xem trước</button>
+          <button type="button" class="btn-ghost" id="downloadAllTicketCardsBtn" onclick="downloadAllTicketCards()">⬇
+            Xuất tất cả card PNG (ZIP)</button>
+        </div>
+        <div class="memory-album-preview" id="ticketCardsPreview">
+          <div class="empty">Nhấn “Tạo / cập nhật xem trước” để tạo card vé cho tất cả khách.</div>
+        </div>
+        <p class="memory-album-note">Mỗi khách có một card riêng theo mẫu vé hiện tại. Có thể xem trước, tải từng card
+          hoặc xuất toàn bộ thành một file ZIP.</p>
       </div>
     </details>
     <div class="table-wrap">
@@ -2428,7 +2453,8 @@
   </div>
 
   <div id="toastStack" aria-live="polite"></div>
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Quay lên đầu trang" title="Quay lên đầu trang">↑</button>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Quay lên đầu trang"
+    title="Quay lên đầu trang">↑</button>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -3145,6 +3171,119 @@
         showToast('Tải card thất bại. Hãy thử lại.', 'error');
       } finally {
         setButtonBusy(btn, false);
+      }
+    }
+
+    function createTicketCardElement(guest, index) {
+      const card = document.createElement('article');
+      card.className = 'ticket-template-card-admin';
+      const image = document.createElement('img');
+      image.className = 'ticket-template-image-admin';
+      image.src = 'assets/Card.png';
+      image.alt = 'HUTECH Graduation Ticket';
+      const name = document.createElement('div');
+      name.className = 'ticket-template-name-admin';
+      name.textContent = guest?.name || 'Khách mời';
+      card.append(image, name);
+      card.dataset.guestIndex = String(index);
+      return card;
+    }
+
+    function ticketFileSlug(name) {
+      return String(name || 'khach-moi').normalize('NFD').replace(/\p{Diacritic}/gu, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'khach-moi';
+    }
+
+    async function buildAllTicketCards() {
+      const guests = (window.adminGuestData || []).filter(guest => guest && guest.name);
+      const preview = document.getElementById('ticketCardsPreview');
+      if (!guests.length) {
+        showToast('Chưa có dữ liệu khách. Hãy tải danh sách trước.', 'error');
+        return;
+      }
+      preview.innerHTML = '';
+      guests.forEach((guest, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'memory-album-page';
+        const card = createTicketCardElement(guest, index);
+        card.style.cursor = 'zoom-in';
+        card.title = 'Nhấn để xem card ở kích thước lớn';
+        card.addEventListener('click', () => openTicketPreview(guest));
+        const label = document.createElement('small');
+        label.textContent = 'Vé ' + String(index + 1).padStart(2, '0') + ' · ' + guest.name;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn-ghost';
+        button.style.width = '100%';
+        button.textContent = 'Tải card này';
+        button.addEventListener('click', () => downloadTicketCardElement(card, guest.name, index));
+        wrapper.append(card, label, button);
+        preview.appendChild(wrapper);
+      });
+      document.getElementById('ticketCardsAlbum').open = true;
+      showToast('Đã tạo ' + guests.length + ' card vé.', 'success');
+    }
+
+    async function downloadTicketCardElement(card, guestName, index) {
+      if (!card || !window.html2canvas) {
+        showToast('Không thể tạo card. Hãy tải lại trang và thử lại.', 'error');
+        return;
+      }
+      try {
+        const image = card.querySelector('img');
+        if (image && !image.complete) await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
+        if (image?.decode) { try { await image.decode(); } catch (_) { } }
+        const canvas = await html2canvas(card, { scale: 2, useCORS: true, backgroundColor: '#fff8e9', logging: false });
+        const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Không tạo được PNG'))));
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 've-' + String(index + 1).padStart(3, '0') + '-' + ticketFileSlug(guestName) + '.png';
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      } catch (err) {
+        console.error(err);
+        showToast('Tải card thất bại: ' + err.message, 'error');
+      }
+    }
+
+    async function downloadAllTicketCards() {
+      const guests = (window.adminGuestData || []).filter(guest => guest && guest.name);
+      const button = document.getElementById('downloadAllTicketCardsBtn');
+      if (!guests.length) { showToast('Chưa có dữ liệu khách để xuất card.', 'error'); return; }
+      if (!window.JSZip || !window.html2canvas) { showToast('Không tải được thư viện xuất ảnh/ZIP. Hãy tải lại trang.', 'error'); return; }
+      setButtonBusy(button, true, 'Đang tạo ZIP...');
+      try {
+        const preview = document.getElementById('ticketCardsPreview');
+        if (!preview.querySelector('.ticket-template-card-admin') || preview.querySelectorAll('.ticket-template-card-admin').length !== guests.length) {
+          await buildAllTicketCards();
+        }
+        document.getElementById('ticketCardsAlbum').open = true;
+        const cards = [...preview.querySelectorAll('.ticket-template-card-admin')];
+        const zip = new JSZip();
+        for (let i = 0; i < cards.length; i++) {
+          const image = cards[i].querySelector('img');
+          if (image && !image.complete) await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
+          if (image?.decode) { try { await image.decode(); } catch (_) { } }
+          const canvas = await html2canvas(cards[i], { scale: 2, useCORS: true, backgroundColor: '#fff8e9', logging: false });
+          const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Không tạo được PNG'))));
+          zip.file('ve-' + String(i + 1).padStart(3, '0') + '-' + ticketFileSlug(guests[i].name) + '.png', blob);
+          button.textContent = 'Đang tạo ' + (i + 1) + '/' + cards.length + '...';
+        }
+        const blob = await zip.generateAsync({ type: 'blob' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url; link.download = 'hutech-graduation-ticket-cards.zip';
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast('Đã xuất ' + cards.length + ' card vé vào file ZIP.', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Xuất card vé thất bại: ' + err.message, 'error');
+      } finally {
+        setButtonBusy(button, false);
+        button.textContent = '⬇ Xuất tất cả card PNG (ZIP)';
       }
     }
 

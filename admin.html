@@ -3230,38 +3230,45 @@
       if (image && !image.complete) await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
       if (image?.decode) { try { await image.decode(); } catch (_) { } }
 
-      const exportCard = sourceCard.cloneNode(true);
-      exportCard.removeAttribute('id');
-      exportCard.style.width = '1536px';
-      exportCard.style.height = '1024px';
-      exportCard.style.maxWidth = 'none';
-      exportCard.style.aspectRatio = 'auto';
-      exportCard.style.margin = '0';
-      exportCard.style.borderRadius = '0';
-      const exportName = exportCard.querySelector('.ticket-template-name-admin');
-      if (exportName) {
-        exportName.style.fontSize = '19.2px';
-        exportName.style.minWidth = '0';
-        exportName.style.boxSizing = 'border-box';
-        exportName.style.letterSpacing = '0';
-        exportName.style.whiteSpace = 'nowrap';
-        exportName.style.overflow = 'hidden';
-      }
-      const holder = document.createElement('div');
-      holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:1536px;height:1024px;overflow:hidden;z-index:-1;';
-      holder.appendChild(exportCard);
-      document.body.appendChild(holder);
-      try {
-        const canvas = await html2canvas(exportCard, {
-          scale: 3, width: 1536, height: 1024, windowWidth: 1600,
-          useCORS: true, allowTaint: false, backgroundColor: '#fff8e9', logging: false
-        });
-        return await new Promise((resolve, reject) =>
-          canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Không tạo được PNG')))
-        );
-      } finally {
-        holder.remove();
-      }
+      await document.fonts.ready;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1536;
+      canvas.height = 1024;
+      const ctx = canvas.getContext('2d', { alpha: false });
+      if (!ctx) throw new Error('Canvas 2D không khả dụng.');
+
+      ctx.fillStyle = '#fff8e9';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+      const nameNode = sourceCard.querySelector('.ticket-template-name-admin');
+      const name = (nameNode?.textContent || 'Khách mời').trim();
+      const x = 1536 * 0.244;
+      const y = 1024 * 0.5955;
+      const width = 1536 * 0.359;
+      const height = 1024 * 0.0665;
+      const maxWidth = width * 0.96;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, width, height);
+      ctx.clip();
+      ctx.font = '600 19.2px "Segoe Script", "Brush Script MT", cursive';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#164a78';
+      ctx.shadowColor = 'rgba(255, 255, 255, .45)';
+      ctx.shadowBlur = 1;
+      ctx.shadowOffsetY = 1;
+      let shown = name;
+      while (shown.length > 1 && ctx.measureText(shown).width > maxWidth) shown = shown.slice(0, -1);
+      if (shown !== name) shown = shown.slice(0, -1) + '…';
+      ctx.fillText(shown, x + width / 2, y + height / 2, maxWidth);
+      ctx.restore();
+
+      return await new Promise((resolve, reject) =>
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Không tạo được PNG')), 'image/png')
+      );
     }
 
     async function downloadTicketCardElement(card, guestName, index) {
@@ -3287,7 +3294,7 @@
       const guests = (window.adminGuestData || []).filter(guest => guest && guest.name);
       const button = document.getElementById('downloadAllTicketCardsBtn');
       if (!guests.length) { showToast('Chưa có dữ liệu khách để xuất card.', 'error'); return; }
-      if (!window.JSZip || !window.html2canvas) { showToast('Không tải được thư viện xuất ảnh/ZIP. Hãy tải lại trang.', 'error'); return; }
+      if (!window.JSZip) { showToast('Không tải được thư viện xuất ảnh/ZIP. Hãy tải lại trang.', 'error'); return; }
       setButtonBusy(button, true, 'Đang tạo ZIP...');
       try {
         const preview = document.getElementById('ticketCardsPreview');
@@ -3302,7 +3309,15 @@
           zip.file('ve-' + String(i + 1).padStart(3, '0') + '-' + ticketFileSlug(guests[i].name) + '.png', blob);
           button.textContent = 'Đang tạo ' + (i + 1) + '/' + cards.length + '...';
         }
-        const blob = await zip.generateAsync({ type: 'blob' });
+        button.textContent = 'Đang đóng gói ZIP...';
+        // PNG đã được nén sẵn, dùng STORE để tránh tốn CPU nén lại dữ liệu.
+        const blob = await zip.generateAsync({
+          type: 'blob',
+          compression: 'STORE',
+          streamFiles: true
+        }, metadata => {
+          button.textContent = 'Đang đóng gói ZIP... ' + Math.round(metadata.percent) + '%';
+        });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url; link.download = 'hutech-graduation-ticket-cards.zip';

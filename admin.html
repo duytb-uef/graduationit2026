@@ -6,26 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin - Danh Sách Khách Tham Dự</title>
   <link rel="icon" type="image/png" href="assets/hutech-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap"
-    rel="stylesheet">
   <style>
-    @font-face {
-      font-family: 'FZ Jaapokki Enhance';
-      src: url('assets/fonts/Fz-Jaapokki-Enchance.otf') format('opentype');
-      font-style: normal;
-      font-weight: 400 700;
-      font-display: swap;
-    }
-
     * {
       box-sizing: border-box;
     }
 
     body {
-      font-family: 'FZ Jaapokki Enhance', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: var(--site-font);
       background:
         radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 45%),
         radial-gradient(circle at 85% 0%, rgba(168, 85, 247, 0.14), transparent 40%),
@@ -570,7 +557,7 @@
 
     .ticket-card-admin-ticket-code {
       color: #fff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: var(--site-font);
       font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.14em;
@@ -676,7 +663,7 @@
     .ticket-card-admin-left-script {
       margin-top: 16px;
       color: #fff;
-      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+      font-family: var(--site-font);
       font-size: 1.55rem;
       line-height: 1.05;
       transform: rotate(-4deg);
@@ -727,7 +714,7 @@
     .ticket-card-admin-name {
       margin-top: 8px;
       color: #173957;
-      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+      font-family: var(--site-font);
       font-size: clamp(1.5rem, 3.8vw, 2.25rem);
       font-weight: 600;
     }
@@ -736,7 +723,7 @@
       display: inline-block;
       margin-top: 5px;
       color: #173957;
-      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+      font-family: var(--site-font);
       font-size: 1.15rem;
       font-weight: 600;
     }
@@ -819,7 +806,7 @@
 
     .ticket-card-admin-right-message {
       color: rgba(255, 255, 255, .86);
-      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+      font-family: var(--site-font);
       font-size: .78rem;
       line-height: 1.35;
     }
@@ -842,7 +829,7 @@
       display: block;
       margin-top: 4px;
       color: #f6e2ac;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: var(--site-font);
       font-size: .58rem;
       word-break: break-all;
     }
@@ -939,7 +926,7 @@
 
     .ticket-card-admin-left-script {
       color: #fff !important;
-      font-family: "Segoe Script", "Brush Script MT", cursive !important;
+      font-family: var(--site-font) !important;
       font-size: 1.55rem !important;
       line-height: 1.02 !important;
       transform: rotate(-5deg) !important
@@ -967,7 +954,7 @@
 
     .ticket-card-admin-wordmark {
       color: #123b57 !important;
-      font-family: Georgia, serif !important;
+      font-family: var(--site-font) !important;
       font-size: 1.05rem !important;
       font-weight: 800 !important
     }
@@ -988,7 +975,7 @@
     .ticket-card-admin-name {
       margin-top: 2px !important;
       color: #b18427 !important;
-      font-family: "Segoe Script", "Brush Script MT", cursive !important;
+      font-family: var(--site-font) !important;
       font-size: clamp(3rem, 6vw, 4.9rem) !important;
       line-height: .9 !important;
       transform: rotate(-4deg) !important
@@ -1037,7 +1024,7 @@
 
     .ticket-card-admin-name-small {
       color: #173c56 !important;
-      font-family: "Segoe Script", "Brush Script MT", cursive !important;
+      font-family: var(--site-font) !important;
       font-size: 1.15rem !important
     }
 
@@ -1085,7 +1072,7 @@
 
     .ticket-card-admin-right-message {
       color: #fff !important;
-      font-family: "Segoe Script", "Brush Script MT", cursive !important;
+      font-family: var(--site-font) !important;
       font-size: .82rem !important;
       line-height: 1.5 !important
     }
@@ -1856,7 +1843,7 @@
     #adminView h1,
     .stat-card-value,
     .ticket-modal-title {
-      font-family: "Fraunces", Georgia, serif;
+      font-family: var(--site-font);
       font-optical-sizing: auto;
     }
 
@@ -2009,7 +1996,7 @@
       border: 0;
       border-radius: 0;
       color: #164a78;
-      font-family: 'FZ Jaapokki Enhance', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-family: var(--site-font);
       /* 1.9% da rong card: tuong ung 29px tren file 1536px */
       font-size: 1.9cqw;
       font-weight: 600;
@@ -2073,7 +2060,7 @@
     .memory-album-title {
       display: block;
       color: #805b10;
-      font-family: "Fraunces", Georgia, serif;
+      font-family: var(--site-font);
       font-size: 1.15rem;
       font-weight: 600
     }
@@ -2279,7 +2266,7 @@
     /* Áp dụng FZ Jaapokki và chữ in hoa cho giao diện admin, không tác động album */
     body,
     body :not(.album-container):not(.album-container *):not(#albumView):not(#albumView *):not(.wish-details):not(.wish-details *) {
-      font-family: 'FZ Jaapokki Enhance', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
+      font-family: var(--site-font) !important;
       text-transform: uppercase !important;
     }
 
@@ -2290,16 +2277,22 @@
     body .container .table-wrap table tbody tr td .wish-details .wish-preview,
     body .container .table-wrap table tbody tr td .wish-details .wish-full,
     body .container .table-wrap table tbody tr td .wish-details * {
-      font-family: 'FZ Jaapokki Enhance', Arial, sans-serif !important;
+      font-family: var(--site-font) !important;
       text-transform: uppercase !important;
       font-variant: normal !important;
       font-feature-settings: normal !important;
       font-variant-caps: normal !important;
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 
 <body>
+  <nav class="site-links" aria-label="Về các trang lễ tốt nghiệp">
+    <a href="index.html?mo-thiep=1">Mở phong bì</a>
+    <a href="thiep.html">Thiệp tốt nghiệp</a>
+    <a href="loi-cam-on.html">Bầu trời lời chúc</a>
+  </nav>
   <div class="container" id="loginView">
     <div class="login-box">
       <div class="admin-eyebrow" style="align-self:center;"><span class="admin-eyebrow-dot"></span>HUTECH · CLASS OF
@@ -2461,6 +2454,7 @@
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script>
+    const siteFont = getComputedStyle(document.documentElement).getPropertyValue('--site-font').trim();
     const supabaseClient = window.supabase
       ? window.supabase.createClient(
         'https://yxeatkqsikzitxqqdfvc.supabase.co',
@@ -2777,10 +2771,10 @@
         ctx.drawImage(albumLogo, 58, 48, w, h);
       } else {
         ctx.fillStyle = '#0868ad';
-        ctx.font = 'bold 30px Arial';
+        ctx.font = 'bold 30px ' + siteFont;
         ctx.fillText('HUTECH', 66, 92);
         ctx.fillStyle = '#c8102e';
-        ctx.font = '15px Arial';
+        ctx.font = '15px ' + siteFont;
         ctx.fillText('Chưa tìm thấy hutech-logo.png', 66, 116);
       }
       ctx.restore();
@@ -2800,21 +2794,21 @@
         x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height);
         x.strokeStyle = '#0066ad'; x.lineWidth = 4; x.strokeRect(24, 24, 1032, 1302);
         x.strokeStyle = '#e30613'; x.lineWidth = 2; x.strokeRect(38, 38, 1004, 1274);
-        x.fillStyle = '#fff200'; x.font = '28px Georgia'; x.fillText('✦', 48, 78); x.fillText('✦', 1000, 78);
+        x.fillStyle = '#fff200'; x.font = '28px ' + siteFont; x.fillText('✦', 48, 78); x.fillText('✦', 1000, 78);
       }
       // Bìa và trang cuối dùng ảnh riêng: không chèn logo hoặc số trang lên hai trang này.
       if (!isCover) albumBrand(x);
       if (title) {
-        x.textAlign = 'center'; x.fillStyle = '#8a6412'; x.font = '700 48px "FZ Jaapokki Enhance", sans-serif'; x.fillText(String(title).toLocaleUpperCase('vi-VN'), 540, 205);
+        x.textAlign = 'center'; x.fillStyle = '#8a6412'; x.font = '700 48px ' + siteFont; x.fillText(String(title).toLocaleUpperCase('vi-VN'), 540, 205);
       }
       if (subtitle) {
-        x.fillStyle = '#8b7652'; x.font = '700 44px "FZ Jaapokki Enhance", sans-serif'; x.fillText(String(subtitle).toLocaleUpperCase('vi-VN'), 540, 260, 960);
+        x.fillStyle = '#8b7652'; x.font = '700 44px ' + siteFont; x.fillText(String(subtitle).toLocaleUpperCase('vi-VN'), 540, 260, 960);
       }
       if (!isCover) {
         x.textAlign = 'left';
-        x.fillStyle = '#805b10'; x.font = '18px "FZ Jaapokki Enhance", sans-serif'; x.textAlign = 'center';
+        x.fillStyle = '#805b10'; x.font = '18px ' + siteFont; x.textAlign = 'center';
         x.fillText('HUTECH · CLASS OF 2026', 540, 1284);
-        x.fillStyle = '#8a6412'; x.font = '16px "FZ Jaapokki Enhance", sans-serif'; x.fillText(('TRANG ' + pageNo + '/' + totalPages).toLocaleUpperCase('vi-VN'), 540, 1308);
+        x.fillStyle = '#8a6412'; x.font = '16px ' + siteFont; x.fillText(('TRANG ' + pageNo + '/' + totalPages).toLocaleUpperCase('vi-VN'), 540, 1308);
         x.textAlign = 'left';
       }
       return { canvas: c, ctx: x };
@@ -2846,15 +2840,15 @@
         const col = i % 2, row = Math.floor(i / 2), bx = left + col * (cardW + gap), by = top + row * (cardH + 20);
         x.fillStyle = '#fffdf7'; x.strokeStyle = '#dfc78e'; x.lineWidth = 2;
         x.beginPath(); x.roundRect(bx, by, cardW, cardH, 18); x.fill(); x.stroke();
-        x.fillStyle = '#9a7020'; x.font = '700 32px "FZ Jaapokki Enhance", sans-serif'; albumWrap(x, String(g.name || 'Khách mời').toLocaleUpperCase('vi-VN'), bx + 24, by + 43, cardW - 48, 36, 1);
+        x.fillStyle = '#9a7020'; x.font = '700 32px ' + siteFont; albumWrap(x, String(g.name || 'Khách mời').toLocaleUpperCase('vi-VN'), bx + 24, by + 43, cardW - 48, 36, 1);
         x.strokeStyle = '#e7d8b4'; x.beginPath(); x.moveTo(bx + 24, by + 60); x.lineTo(bx + cardW - 24, by + 60); x.stroke();
         // Chuẩn hóa Unicode NFC để dấu tiếng Việt không bị tách/rơi khi vẽ bằng Canvas.
         const wish = ((String(g.wish || '').normalize('NFC').trim()) || 'Chưa có lời chúc được lưu.').toLocaleUpperCase('vi-VN');
         // Album dùng FZ Jaapokki cho cả tên và nội dung lời chúc; chuẩn hóa Unicode NFC trước khi vẽ Canvas.
-        x.fillStyle = '#51432e'; x.font = '500 22px "FZ Jaapokki Enhance", sans-serif';
+        x.fillStyle = '#51432e'; x.font = '500 22px ' + siteFont;
         const maxLines = Math.max(3, Math.floor((cardH - 112) / 33));
         albumWrap(x, wish, bx + 24, by + 99, cardW - 48, 33, maxLines);
-        x.fillStyle = '#a77b19'; x.font = '17px Arial'; x.fillText('♥', bx + 24, by + cardH - 20);
+        x.fillStyle = '#a77b19'; x.font = '17px ' + siteFont; x.fillText('♥', bx + 24, by + cardH - 20);
         const date = g.created_at ? new Date(g.created_at).toLocaleDateString('vi-VN') : '';
         x.textAlign = 'right'; x.fillStyle = '#a18a61'; x.font = 'italic 15px Georgia, "Times New Roman", serif'; x.fillText(date, bx + cardW - 24, by + cardH - 20); x.textAlign = 'left';
       });
@@ -2933,10 +2927,10 @@
       x.save(); x.translate(755, 1040); x.rotate(-.06); x.fillStyle = '#171817'; x.shadowColor = 'rgba(65,45,18,.2)'; x.shadowBlur = 20; x.shadowOffsetY = 10; x.beginPath(); x.moveTo(-245, -40); x.lineTo(15, -125); x.lineTo(270, -38); x.lineTo(15, 55); x.closePath(); x.fill(); x.shadowColor = 'transparent'; x.fillStyle = '#282a27'; x.beginPath(); x.moveTo(-165, 5); x.lineTo(15, 70); x.lineTo(195, 5); x.lineTo(180, 115); x.quadraticCurveTo(15, 205, -165, 115); x.closePath(); x.fill(); x.strokeStyle = '#d6a63e'; x.lineWidth = 7; x.beginPath(); x.moveTo(245, -38); x.lineTo(260, 120); x.stroke(); x.fillStyle = '#d6a63e'; x.beginPath(); x.arc(260, 125, 9, 0, Math.PI * 2); x.fill(); x.restore();
       const fade = x.createLinearGradient(0, 850, 0, 1035); fade.addColorStop(0, '#fffaf0'); fade.addColorStop(1, 'rgba(255,250,240,0)'); x.fillStyle = fade; x.fillRect(0, 850, 1080, 190);
       x.textAlign = 'center'; x.fillStyle = '#b08325'; x.font = 'small-caps 78px Georgia, "Times New Roman", serif'; x.fillText('GRADUATION', 540, 285); x.font = '118px "Great Vibes", "Brush Script MT", cursive'; x.fillText('Memory Album', 540, 390);
-      x.fillStyle = '#5b4426'; x.font = '26px Georgia, serif'; x.fillText('TRẦN BẢO DUY', 540, 510); x.strokeStyle = '#c8a45d'; x.lineWidth = 2; x.beginPath(); x.moveTo(390, 550); x.lineTo(475, 550); x.moveTo(605, 550); x.lineTo(690, 550); x.stroke(); x.font = '20px Arial'; x.fillText('HUTECH 2026', 540, 557);
-      x.beginPath(); x.moveTo(275, 625); x.lineTo(505, 625); x.moveTo(575, 625); x.lineTo(805, 625); x.stroke(); x.fillStyle = '#b08325'; x.font = '24px Georgia'; x.fillText('✦', 540, 633);
+      x.fillStyle = '#5b4426'; x.font = '26px Georgia, serif'; x.fillText('TRẦN BẢO DUY', 540, 510); x.strokeStyle = '#c8a45d'; x.lineWidth = 2; x.beginPath(); x.moveTo(390, 550); x.lineTo(475, 550); x.moveTo(605, 550); x.lineTo(690, 550); x.stroke(); x.font = '20px ' + siteFont; x.fillText('HUTECH 2026', 540, 557);
+      x.beginPath(); x.moveTo(275, 625); x.lineTo(505, 625); x.moveTo(575, 625); x.lineTo(805, 625); x.stroke(); x.fillStyle = '#b08325'; x.font = '24px ' + siteFont; x.fillText('✦', 540, 633);
       x.save(); x.translate(610, 735); x.rotate(-.14); x.fillStyle = '#b08325'; x.font = '42px "Great Vibes", "Brush Script MT", cursive'; x.fillText('Cảm ơn bạn đã là một phần', 0, 0); x.fillText('trong hành trình của mình!', 0, 48); x.restore();
-      x.fillStyle = '#5b4426'; x.font = '16px Arial'; x.fillText('TRANG 1/N', 540, 1320); x.restore();
+      x.fillStyle = '#5b4426'; x.font = '16px ' + siteFont; x.fillText('TRANG 1/N', 540, 1320); x.restore();
     }
 
     // Bìa, trang cuối và trang lời chúc dùng cùng lề 36px trên canvas 1080x1350.

@@ -6,31 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thiệp Mời Tốt Nghiệp — Trần Bảo Duy</title>
   <link rel="icon" type="image/png" href="assets/hutech-logo.png">
-  <script>
-    // Trên điện thoại, bảo đảm nút Back đưa khách về trang index.
-    history.pushState({ thiepBackGuard: true }, "", location.href);
-    window.addEventListener("popstate", () => {
-      location.replace("index.html");
-    });
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Dancing+Script:wght@600;700&display=swap"
-    rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="guest-db.js"></script>
   <style>
-    @font-face {
-      font-family: 'FZ Jaapokki Enhance';
-      src: url('assets/fonts/Fz-Jaapokki-Enchance.otf') format('opentype');
-      font-style: normal;
-      font-weight: 400 700;
-      font-display: swap;
-    }
-
     :root {
       --bg-void: #070604;
       --bg-card: rgba(18, 15, 9, 0.96);
@@ -60,7 +40,7 @@
     body {
       background-color: var(--bg-void);
       color: var(--text-primary);
-      font-family: 'Inter', sans-serif;
+      font-family: var(--site-font);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -91,11 +71,11 @@
 
     .boot-console {
       width: min(300px, 82vw);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
     }
 
     .boot-line {
-      font-family: 'FZ Jaapokki Enhance', sans-serif;
+      font-family: var(--site-font);
       text-transform: uppercase;
       font-size: 0.78rem;
       color: var(--accent-cyan);
@@ -230,7 +210,7 @@
       color: var(--text-light);
       padding: 8px 18px;
       border-radius: 20px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.8rem;
       font-weight: 500;
       cursor: pointer;
@@ -410,7 +390,6 @@
       border-radius: 27px;
       overflow: hidden;
       position: relative;
-      backdrop-filter: blur(24px);
       width: 100%;
       z-index: 2;
     }
@@ -421,7 +400,7 @@
       z-index: 6;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(var(--accent-cyan-rgb), 0.18), transparent 45%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(var(--accent-cyan-rgb), 0.07), transparent 45%);
       transition: opacity 0.35s ease;
     }
 
@@ -674,7 +653,7 @@
       align-items: baseline;
       justify-content: center;
       gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       text-transform: uppercase;
       letter-spacing: 0.1em;
       line-height: 1.1;
@@ -763,7 +742,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.62rem;
       color: var(--text-secondary);
       margin-bottom: 0.8rem;
@@ -814,7 +793,7 @@
       gap: 0.5rem;
       width: fit-content;
       margin-inline: auto;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 0.15em;
@@ -877,7 +856,7 @@
     .headline {
       margin: 1rem 0 0.2rem;
       text-align: center;
-      font-family: 'Dancing Script', cursive;
+      font-family: var(--site-font);
       font-weight: 600;
       font-size: clamp(2.15rem, 8.5vw, 2.9rem);
       line-height: 1.08;
@@ -1071,55 +1050,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: filter 0.2s ease;
-    }
-
-    .photo-frame:hover img {
-      animation: photoGlitch 0.7s steps(6, end);
-    }
-
-    @keyframes photoGlitch {
-      0% {
-        clip-path: inset(0 0 0 0);
-        transform: translate(0, 0);
-        filter: hue-rotate(0deg);
-      }
-
-      15% {
-        clip-path: inset(10% 0 60% 0);
-        transform: translate(-4px, 0);
-        filter: hue-rotate(20deg);
-      }
-
-      30% {
-        clip-path: inset(50% 0 10% 0);
-        transform: translate(4px, 0);
-        filter: hue-rotate(-15deg);
-      }
-
-      45% {
-        clip-path: inset(20% 0 40% 0);
-        transform: translate(-2px, 0);
-        filter: hue-rotate(10deg);
-      }
-
-      60% {
-        clip-path: inset(0 0 75% 0);
-        transform: translate(3px, 0);
-        filter: hue-rotate(-10deg);
-      }
-
-      80% {
-        clip-path: inset(65% 0 5% 0);
-        transform: translate(-1px, 0);
-        filter: hue-rotate(5deg);
-      }
-
-      100% {
-        clip-path: inset(0 0 0 0);
-        transform: translate(0, 0);
-        filter: hue-rotate(0deg);
-      }
     }
 
     .photo-frame:hover {
@@ -1142,7 +1072,7 @@
     }
 
     .avatar-fallback .monogram {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--site-font);
       font-weight: 700;
       font-size: 3.2rem;
       letter-spacing: -0.02em;
@@ -1151,7 +1081,7 @@
     }
 
     .avatar-fallback .caption {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.62rem;
       color: var(--text-secondary);
       letter-spacing: 0.08em;
@@ -1175,7 +1105,7 @@
     .tag-pill {
       padding: 0.4rem 0.7rem;
       border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.68rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -1193,7 +1123,7 @@
     }
 
     .section-title {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--site-font);
       font-size: 1rem;
       font-weight: 700;
       color: #ffffff;
@@ -1201,7 +1131,7 @@
     }
 
     .formal-note p {
-      font-family: 'FZ Jaapokki Enhance', sans-serif;
+      font-family: var(--site-font);
       font-size: 0.9rem;
       line-height: 1.65;
       color: var(--text-light);
@@ -1278,7 +1208,7 @@
     }
 
     .info-chip .label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.62rem;
       color: var(--accent-cyan);
       letter-spacing: 0.06em;
@@ -1299,6 +1229,10 @@
     }
 
     /* Utility Buttons */
+    .action-btn.rsvp-trigger {
+      grid-column: 1 / -1;
+    }
+
     .button-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1314,7 +1248,7 @@
       border-radius: 14px;
       font-size: 0.85rem;
       font-weight: 600;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       cursor: pointer;
       transition: all 0.3s;
       display: flex;
@@ -1504,7 +1438,7 @@
     }
 
     .qr-caption {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.56rem;
       color: var(--text-secondary);
       letter-spacing: 0.04em;
@@ -1529,7 +1463,7 @@
       background: linear-gradient(145deg, rgba(34, 211, 238, 0.08), rgba(255, 255, 255, 0.025));
       border: 1px solid rgba(var(--accent-cyan-rgb), 0.2);
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
     }
 
     .countdown-label {
@@ -1576,7 +1510,7 @@
 
     .sign-off {
       text-align: center;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.72rem;
       font-style: italic;
       color: var(--text-secondary);
@@ -1712,7 +1646,7 @@
     }
 
     .status-line {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.72rem;
       color: var(--accent-green);
       white-space: nowrap;
@@ -1744,7 +1678,7 @@
     }
 
     .footer-code {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.74rem;
       font-weight: 700;
       color: var(--accent-cyan);
@@ -1758,7 +1692,7 @@
       border: 1px solid rgba(var(--accent-cyan-rgb), 0.16);
       overflow: hidden;
       box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.95), var(--neon-glow);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
     }
 
     .ide-header {
@@ -1806,7 +1740,7 @@
       padding: 6px 14px;
       border-radius: 6px;
       font-size: 0.75rem;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1912,7 +1846,7 @@
     }
 
     .terminal-title {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.72rem;
       color: var(--text-light);
       display: flex;
@@ -1923,7 +1857,7 @@
 
     .terminal-body {
       padding: 16px;
-      font-family: 'FZ Jaapokki Enhance', sans-serif;
+      font-family: var(--site-font);
       font-size: 0.8rem;
       color: var(--text-primary);
       text-transform: uppercase;
@@ -1937,7 +1871,7 @@
     .terminal-body textarea,
     .terminal-body button,
     .terminal-body .terminal-prompt {
-      font-family: 'FZ Jaapokki Enhance', sans-serif;
+      font-family: var(--site-font);
       text-transform: uppercase;
     }
 
@@ -2002,7 +1936,7 @@
       border: none;
       outline: none;
       color: var(--accent-green);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 16px;
       /* Prevents auto-zoom on iOS Safari */
       flex: 1;
@@ -2019,7 +1953,7 @@
       color: #052018;
       padding: 7px 14px;
       border-radius: 6px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.78rem;
       font-weight: bold;
       cursor: pointer;
@@ -2116,7 +2050,7 @@
 
     .parking-guide-title {
       color: var(--accent-cyan);
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--site-font);
       font-size: 1.1rem;
     }
 
@@ -2144,7 +2078,7 @@
 
     /* Audio notification popup */
     .toast {
-      font-family: 'FZ Jaapokki Enhance', sans-serif;
+      font-family: var(--site-font);
       text-transform: uppercase;
       position: fixed;
       bottom: 24px;
@@ -2154,7 +2088,7 @@
       padding: 12px 20px;
       border-radius: 12px;
       color: #ffffff;
-      font-family: 'FZ Jaapokki Enhance', sans-serif;
+      font-family: var(--site-font);
       font-size: 0.8rem;
       z-index: 100;
       box-shadow: var(--neon-glow);
@@ -2185,7 +2119,6 @@
 
     .thank-you-dialog::backdrop {
       background: rgba(3, 7, 17, 0.84);
-      backdrop-filter: blur(8px);
     }
 
     .thank-you-dialog img {
@@ -2218,46 +2151,28 @@
     }
 
     .rsvp-guide {
-      position: fixed;
-      inset: 0;
-      z-index: 600;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: rgba(3, 7, 17, 0.78);
-      backdrop-filter: blur(8px);
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .rsvp-guide[hidden] {
-      display: none;
-    }
-
-    .rsvp-guide.show {
-      opacity: 1;
+      width: min(420px, calc(100vw - 32px));
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 16px;
+      background: transparent;
     }
 
     .rsvp-guide-panel {
-      width: min(420px, 100%);
       padding: 24px;
       border: 1px solid rgba(var(--accent-cyan-rgb), 0.5);
       border-radius: 16px;
       background: #08111f;
       color: var(--text-primary);
       box-shadow: 0 20px 70px rgba(0, 0, 0, 0.55), var(--neon-glow);
-      transform: translateY(10px);
-      transition: transform 0.2s ease;
-    }
-
-    .rsvp-guide.show .rsvp-guide-panel {
-      transform: translateY(0);
     }
 
     .rsvp-guide-title {
       margin-bottom: 10px;
       color: var(--accent-cyan);
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--site-font);
       font-size: 1.2rem;
       font-weight: 700;
     }
@@ -2364,7 +2279,7 @@
       border-radius: 999px;
       background: #fbbf24;
       color: #1a1300;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.58rem;
       font-weight: 800;
       display: flex;
@@ -2374,7 +2289,7 @@
     }
 
     .achv-panel {
-      font-family: 'FZ Jaapokki Enhance', sans-serif;
+      font-family: var(--site-font);
       text-transform: uppercase;
       position: fixed;
       top: 68px;
@@ -2394,7 +2309,7 @@
     }
 
     .achv-panel * {
-      font-family: 'FZ Jaapokki Enhance', sans-serif !important;
+      font-family: var(--site-font) !important;
     }
 
     .achv-panel.open {
@@ -2404,7 +2319,7 @@
     }
 
     .achv-panel-title {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.68rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -2557,7 +2472,7 @@
       width: 100%;
       padding: 10px;
       text-align: center;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.1em;
@@ -2610,7 +2525,7 @@
     }
 
     .secret-card .tag {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.65rem;
       color: var(--accent-cyan);
       letter-spacing: 0.15em;
@@ -2631,14 +2546,14 @@
       border: none;
       padding: 8px 18px;
       border-radius: 10px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-weight: 700;
       font-size: 0.78rem;
       cursor: pointer;
     }
 
     .konami-hint {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.56rem;
       color: var(--text-secondary);
       text-align: center;
@@ -2701,7 +2616,6 @@
 
     .ticket-preview-dialog::backdrop {
       background: rgba(15, 12, 7, 0.72);
-      backdrop-filter: blur(4px);
     }
 
     .ticket-preview-dialog img {
@@ -2732,7 +2646,7 @@
       overflow: hidden;
       padding: 0 2%;
       color: #164a78;
-      font-family: 'Dancing Script', cursive;
+      font-family: var(--site-font);
       font-size: clamp(14px, 2vw, 30px);
       font-weight: 600;
       line-height: 1;
@@ -2769,7 +2683,7 @@
       border: 0;
       border-radius: 0;
       color: #164a78;
-      font-family: 'Dancing Script', cursive;
+      font-family: var(--site-font);
       font-size: clamp(10px, 1.25vw, 18px);
       font-weight: 600;
       line-height: 1;
@@ -2804,7 +2718,7 @@
       color: #fff;
       border-radius: 999px;
       padding: 10px 18px;
-      font: 600 13px/1 Arial, sans-serif;
+      font: 600 13px/1 var(--site-font);
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(0, 59, 112, .22);
       transition: .2s;
@@ -2899,7 +2813,6 @@
     .ide-window,
     .info-chip,
     .wish-panel,
-    .rsvp-guide,
     .confirm-box,
     .secret-card {
       background: rgba(255, 255, 255, 0.96);
@@ -2989,7 +2902,7 @@
       background: #c8a45d;
       border-color: #c8a45d;
       color: #ffffff;
-      font-family: 'FZ Jaapokki Enhance', sans-serif !important;
+      font-family: var(--site-font) !important;
       text-transform: uppercase !important;
     }
 
@@ -3001,7 +2914,7 @@
     .thank-you-dialog,
     .thank-you-dialog *,
     .ticket-preview-close {
-      font-family: 'FZ Jaapokki Enhance', sans-serif !important;
+      font-family: var(--site-font) !important;
       text-transform: uppercase !important;
     }
 
@@ -3067,8 +2980,8 @@
     }
 
     /* RSVP guide: tăng tương phản để chữ và nút luôn rõ trên nền trắng */
-    .rsvp-guide {
-      background: rgba(255, 255, 255, 0.82) !important;
+    .rsvp-guide::backdrop {
+      background: rgba(37, 27, 12, 0.36);
     }
 
     .rsvp-guide-panel {
@@ -3160,7 +3073,6 @@
 
     .thank-you-dialog::backdrop {
       background: rgba(15, 12, 7, 0.72) !important;
-      backdrop-filter: blur(4px);
     }
 
     .thank-you-dialog img {
@@ -3176,6 +3088,10 @@
       border-color: #c8a45d !important;
       background: #ffffff !important;
       color: #6f5625 !important;
+    }
+
+    a.ticket-template-edit {
+      text-decoration: none;
     }
 
     /* Readability pass: warm ivory card with high-contrast gold/ink text */
@@ -3287,7 +3203,7 @@
       border-radius: 6px;
       font-size: 0.68rem;
       font-weight: 600;
-      font-family: 'Inter', -apple-system, sans-serif;
+      font-family: var(--site-font);
       text-decoration: none;
       white-space: nowrap;
       transition: all 0.2s ease;
@@ -3361,7 +3277,7 @@
     .card .corner-sash .faculty,
     .card .corner-sash .sep {
       color: #493817;
-      font-family: 'FZ Jaapokki Enhance', sans-serif !important;
+      font-family: var(--site-font) !important;
     }
 
     .card .qr-caption {
@@ -3389,7 +3305,7 @@
     #secretTapZone,
     .card .tag-pill,
     .card .school-line strong {
-      font-family: 'FZ Jaapokki Enhance', sans-serif !important;
+      font-family: var(--site-font) !important;
     }
 
     #secretTapZone {
@@ -3434,10 +3350,11 @@
     .card .status-line,
     .card .sys-bar,
     .card .sys-item {
-      font-family: 'FZ Jaapokki Enhance', sans-serif !important;
+      font-family: var(--site-font) !important;
       text-transform: uppercase !important;
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 
 <body>
@@ -3489,6 +3406,12 @@
     </div>
     <div id="achvList"></div>
   </div>
+
+  <nav class="site-links" aria-label="Điều hướng các trang lễ tốt nghiệp">
+    <a href="index.html?mo-thiep=1">Mở phong bì</a>
+    <a href="thiep.html" aria-current="page">Thiệp tốt nghiệp</a>
+    <a href="loi-cam-on.html">Bầu trời lời chúc</a>
+  </nav>
 
   <div class="app-container" id="appContainer">
     <div class="view-wrapper">
@@ -3547,7 +3470,7 @@
 
               <div class="photo-wrap">
                 <div class="photo-frame">
-                  <img src="images/BDUY.png" alt="Ảnh chân dung Trần Bảo Duy"
+                  <img src="images/BDUY.jpg" alt="Ảnh chân dung Trần Bảo Duy"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                   <div class="avatar-fallback">
                     <span class="monogram">BD</span>
@@ -3676,6 +3599,10 @@
                     Lưu Vào Lịch
                   </span>
                 </button>
+                <button class="action-btn rsvp-trigger" type="button" aria-haspopup="dialog" aria-controls="rsvpGuide"
+                  onclick="showRSVPGuide()">
+                  <span class="btn-content">Xác Nhận Tham Dự</span>
+                </button>
               </div>
             </div>
 
@@ -3765,7 +3692,7 @@
       <div style="font-size: 0.65rem; color: var(--text-secondary);">tty1</div>
     </div>
     <div class="terminal-body" id="terminalBody">
-      <div class="terminal-line" style="font-family: 'JetBrains Mono', monospace; text-transform: none;"><span class="terminal-prompt" style="font-family: 'JetBrains Mono', monospace; text-transform: none;">visitor@baoduy-grad:~$</span> ./rsvp_sync.sh</div>
+      <div class="terminal-line" style="font-family: var(--site-font); text-transform: none;"><span class="terminal-prompt" style="font-family: var(--site-font); text-transform: none;">visitor@baoduy-grad:~$</span> ./rsvp_sync.sh</div>
       <div class="terminal-line" style="color: var(--text-light);">[INFO] Đang xác nhận danh sách khách mời...</div>
       <div class="terminal-line" id="terminalStatusPrompt" style="color: var(--accent-cyan);">[READY] Vui lòng nhập tên
         để xác nhận tham dự.</div>
@@ -3837,9 +3764,9 @@
     <span id="toastMessage">Thông báo từ hệ thống</span>
   </div>
 
-  <div class="rsvp-guide" id="rsvpGuide" hidden onclick="if (event.target === this) closeRSVPGuide()">
-    <section class="rsvp-guide-panel" role="dialog" aria-modal="true" aria-labelledby="rsvpGuideTitle"
-      aria-describedby="rsvpGuideMessage">
+  <dialog class="rsvp-guide" id="rsvpGuide" aria-labelledby="rsvpGuideTitle"
+    aria-describedby="rsvpGuideMessage" onclick="if (event.target === this) closeRSVPGuide()">
+    <section class="rsvp-guide-panel">
       <h2 class="rsvp-guide-title" id="rsvpGuideTitle">Hướng dẫn xác nhận tham dự</h2>
       <p id="rsvpGuideMessage">Nhập tên của bạn, viết lời chúc, rồi nhấn <strong>Xác nhận</strong> để gửi thông
         tin.</p>
@@ -3848,7 +3775,7 @@
         <button type="button" class="terminal-btn secondary" onclick="closeRSVPGuide()">Đóng</button>
       </div>
     </section>
-  </div>
+  </dialog>
 
   <div class="parking-guide" id="parkingGuide" hidden onclick="if (event.target === this) closeParkingGuide()">
     <section class="parking-guide-panel" role="dialog" aria-modal="true" aria-labelledby="parkingGuideTitle">
@@ -3869,6 +3796,7 @@
   </div>
 
   <script>
+    const siteFont = getComputedStyle(document.documentElement).getPropertyValue('--site-font').trim();
     const RSVP_STORAGE_KEY = 'thiepmoi_rsvp_name';
     const RSVP_STATUS_KEY = 'thiepmoi_rsvp_status';
     const RSVP_TICKETS_KEY = 'thiepmoi_rsvp_tickets';
@@ -3932,7 +3860,7 @@
         <div class="ticket-template-actions">
           <button class="ticket-template-edit" type="button" onclick="reopenRSVPInput('${escapeTicketText(ticket.code)}')"> Đổi tên</button>
           <button class="ticket-template-edit" type="button" onclick="downloadTicketCard(this, '${escapeTicketText(ticket.code)}')"> Lưu ảnh card</button>
-          <button class="ticket-template-edit" type="button" onclick="showThankYouAgain()"> Lời cảm ơn</button>
+          <a class="ticket-template-edit" href="loi-cam-on.html">Lời cảm ơn</a>
         </div>
       ` : '';
 
@@ -4319,12 +4247,6 @@
       }, 5000);
     }
 
-    function showThankYouAgain() {
-      const message = document.getElementById('thankYouMessage').textContent
-        || 'Cảm ơn bạn đã dành thời gian tham dự và chia sẻ niềm vui trong ngày tốt nghiệp!';
-      showThankYouDialog(message);
-    }
-
     function openTicketPreview(card) {
       const ticketImage = card.querySelector('.ticket-template-image');
       const ticketName = card.querySelector('.ticket-template-name');
@@ -4343,35 +4265,31 @@
 
     function showRSVPGuide() {
       const guide = document.getElementById('rsvpGuide');
-      if (!guide) return;
+      if (!guide || guide.open) return;
       if (sessionRSVP) {
         document.getElementById('rsvpGuideTitle').textContent = 'Bạn đã xác nhận tham dự';
         document.getElementById('rsvpGuideMessage').textContent = 'Nếu cần cập nhật thông tin hoặc lời chúc, hãy chọn nút bên dưới.';
         document.getElementById('rsvpGuideAction').textContent = 'Cập nhật thông tin';
       }
-      guide.hidden = false;
-      requestAnimationFrame(() => guide.classList.add('show'));
+      guide.showModal();
       document.getElementById('rsvpGuideAction').focus();
     }
 
     function closeRSVPGuide() {
       const guide = document.getElementById('rsvpGuide');
-      if (!guide) return;
-      guide.classList.remove('show');
-      setTimeout(() => { guide.hidden = true; }, 200);
+      if (guide?.open) guide.close();
     }
 
     function goToRSVP() {
       closeRSVPGuide();
       if (sessionRSVP) reopenRSVPInput();
-      document.querySelector('.terminal-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('guestName')?.focus({ preventScroll: true });
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelector('.terminal-wrap')?.scrollIntoView({
+        behavior: reducedMotion ? 'instant' : 'smooth',
+        block: 'center'
+      });
     }
-
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !document.getElementById('rsvpGuide').hidden) {
-        closeRSVPGuide();
-      }
-    });
 
     /* ============ ACHIEVEMENT SYSTEM ============ */
     const ACHIEVEMENTS = [
@@ -4540,7 +4458,7 @@
       const fontSize = 16;
       matrixCtx.fillStyle = 'rgba(3, 7, 17, 0.14)';
       matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-      matrixCtx.font = fontSize + 'px "JetBrains Mono", monospace';
+      matrixCtx.font = fontSize + 'px ' + siteFont;
       const chars = '01アイウエオカキクケコTRANDUYIT2026';
       for (let i = 0; i < matrixCols.length; i++) {
         const text = chars[Math.floor(Math.random() * chars.length)];
@@ -4606,26 +4524,13 @@
       });
     })();
 
-    // 3D Card Tilt Effect + mouse-follow glare
+    // Move the light without tilting the invitation text or portrait.
     const cardWrap = document.getElementById('cardWrap');
-    if (cardWrap) {
-      cardWrap.addEventListener('mousemove', (e) => {
-        const rect = cardWrap.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const xc = rect.width / 2;
-        const yc = rect.height / 2;
-        const angleX = (yc - y) / 22;
-        const angleY = (x - xc) / 22;
-        cardWrap.style.transform = `perspective(1200px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale3d(1.015, 1.015, 1.015)`;
-        cardWrap.style.setProperty('--mx', (x / rect.width * 100) + '%');
-        cardWrap.style.setProperty('--my', (y / rect.height * 100) + '%');
-      });
-
-      cardWrap.addEventListener('mouseleave', () => {
-        cardWrap.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      });
-    }
+    cardWrap?.addEventListener('mousemove', event => {
+      const rect = cardWrap.getBoundingClientRect();
+      cardWrap.style.setProperty('--mx', (event.clientX - rect.left) / rect.width * 100 + '%');
+      cardWrap.style.setProperty('--my', (event.clientY - rect.top) / rect.height * 100 + '%');
+    });
 
     // Ambient cursor glow that trails the pointer
     const cursorGlow = document.getElementById('cursorGlow');
@@ -4686,7 +4591,6 @@
       if (!overlay) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         overlay.remove();
-        showRSVPGuide();
         return;
       }
       const bar = document.getElementById('bootBar');
@@ -4701,10 +4605,7 @@
           clearInterval(timer);
           setTimeout(() => {
             overlay.classList.add('hide');
-            setTimeout(() => {
-              overlay.remove();
-              showRSVPGuide();
-            }, 700);
+            setTimeout(() => overlay.remove(), 700);
           }, 250);
         }
       }, 170);
@@ -5323,7 +5224,7 @@
         fallCtx.rotate(f.rotation);
         fallCtx.globalAlpha = f.alpha;
         if (f.glyph) {
-          fallCtx.font = f.size + 'px sans-serif';
+          fallCtx.font = f.size + 'px ' + siteFont;
           fallCtx.textAlign = 'center';
           fallCtx.textBaseline = 'middle';
           fallCtx.fillText(f.glyph, 0, 0);

@@ -1,0 +1,61 @@
+@font-face {
+  font-family: 'FZ Jaapokki Enhance';
+  src: url('assets/fonts/Fz-Jaapokki-Enchance.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --site-font: 'FZ Jaapokki Enhance', sans-serif;
+}
+
+body,
+button,
+input,
+select,
+textarea,
+pre,
+code {
+  font-family: var(--site-font);
+}
+
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-links:not(.page-nav) {
+  margin: 12px auto;
+  padding-inline: 8px;
+}
+
+.site-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 13px;
+  border: 1px solid #c8a45d;
+  border-radius: 999px;
+  background: #fffdf7;
+  color: #34270f;
+  text-decoration: none;
+  text-align: center;
+  font: inherit;
+  font-size: .84rem;
+}
+
+.site-links a:hover,
+.site-links a[aria-current="page"] {
+  background: #f3e5c4;
+  border-color: #9f7d36;
+}
+
+.site-links a:focus-visible {
+  outline: 2px solid #9f7d36;
+  outline-offset: 3px;
+}

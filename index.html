@@ -3,25 +3,17 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    if (new URLSearchParams(location.search).get('mo-thiep') !== '1') {
+      location.replace('loi-cam-on.html');
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Thiệp Mời Tốt Nghiệp</title>
   <link rel="icon" type="image/png" href="assets/hutech-logo.png">
   <meta name="description" content="Thiệp mời lễ tốt nghiệp HUTECH 2026 — Trần Bảo Duy.">
   <meta name="color-scheme" content="light">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
-    rel="stylesheet">
   <style>
-    @font-face {
-      font-family: 'FZ Jaapokki Enhance';
-      src: url('assets/fonts/Fz-Jaapokki-Enchance.otf') format('opentype');
-      font-style: normal;
-      font-weight: 400 700;
-      font-display: swap;
-    }
-
     * {
       margin: 0;
       padding: 0;
@@ -36,7 +28,7 @@
     body {
       background: #ffffff;
       color: #a67c00;
-      font-family: 'FZ Jaapokki Enhance', 'Inter', sans-serif;
+      font-family: var(--site-font);
       min-height: 100%;
       min-height: 100dvh;
       display: flex;
@@ -347,7 +339,6 @@
       100% {
         opacity: 0;
         transform: translateY(-24px) scale(1.07) rotateX(5deg);
-        filter: blur(7px);
       }
     }
 
@@ -368,7 +359,7 @@
       border-radius: 999px;
       background: rgba(212, 175, 55, .14);
       color: #a67c00;
-      font: 600 11px/1 'JetBrains Mono', monospace;
+      font: 600 11px/1 var(--site-font);
       letter-spacing: .16em;
       text-transform: uppercase;
       box-shadow: 0 8px 30px rgba(166, 124, 0, .18), inset 0 1px 0 rgba(212, 175, 55, .08);
@@ -488,7 +479,7 @@
     }
 
     h1 {
-      font-family: 'FZ Jaapokki Enhance', 'Space Grotesk', sans-serif;
+      font-family: var(--site-font);
       text-transform: uppercase;
       white-space: nowrap;
       font-size: clamp(1.15rem, 5.4vw, 2.8rem);
@@ -545,7 +536,7 @@
 
     .mini-label {
       color: #b8973a;
-      font: 600 10px/1 'JetBrains Mono', monospace;
+      font: 600 10px/1 var(--site-font);
       letter-spacing: .28em;
       margin-bottom: 9px;
       opacity: .9
@@ -570,7 +561,7 @@
       border-radius: 999px;
       background: rgba(212, 175, 55, .12);
       color: #b38a12;
-      font: 500 10px/1 'JetBrains Mono', monospace;
+      font: 500 10px/1 var(--site-font);
       letter-spacing: .06em;
       backdrop-filter: blur(8px);
       transition: transform .3s ease, border-color .3s ease, background .3s ease;
@@ -645,7 +636,7 @@
       border: none;
       padding: 18px 44px;
       border-radius: 50px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
@@ -735,7 +726,7 @@
 
     .hint {
       margin-top: 2.4rem;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.72rem;
       color: #b8973a;
       letter-spacing: 0.15em;
@@ -848,7 +839,7 @@
     }
 
     .envelope-letter-cap {
-      font: 600 9px/1 'JetBrains Mono', monospace;
+      font: 600 9px/1 var(--site-font);
       letter-spacing: .2em;
     }
 
@@ -916,7 +907,7 @@
       left: 0;
       width: 100%;
       color: #8a6500;
-      font: 600 10px/1 'JetBrains Mono', monospace;
+      font: 600 10px/1 var(--site-font);
       letter-spacing: .24em;
       text-align: center;
       opacity: 0;
@@ -1064,7 +1055,7 @@
     }
 
     .boot-log {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.68rem;
       color: #b8973a;
       margin-bottom: 14px;
@@ -1122,7 +1113,7 @@
 
     .cd-cell .cd-num {
       display: block;
-      font: 700 1.15rem/1 'JetBrains Mono', monospace;
+      font: 700 1.15rem/1 var(--site-font);
       color: #a67c00;
       text-shadow: 0 0 12px rgba(212, 175, 55, .35);
       font-variant-numeric: tabular-nums;
@@ -1152,7 +1143,7 @@
     .cd-cell .cd-label {
       display: block;
       margin-top: 4px;
-      font: 600 8px/1 'JetBrains Mono', monospace;
+      font: 600 8px/1 var(--site-font);
       letter-spacing: .12em;
       text-transform: uppercase;
       color: #b8973a;
@@ -1168,7 +1159,7 @@
       position: fixed;
       left: 14px;
       top: calc(14px + env(safe-area-inset-top, 0px));
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--site-font);
       font-size: 0.62rem;
       color: #b8973a;
       letter-spacing: .04em;
@@ -1490,7 +1481,7 @@
     /* Giữ FZ Jaapokki trên toàn trang, chừa khoảng cao cho dấu tiếng Việt */
     body,
     body * {
-      font-family: 'FZ Jaapokki Enhance', 'Inter', sans-serif !important;
+      font-family: var(--site-font) !important;
     }
 
     /* Lời chào khách đã xác nhận — cố định góc dưới bên trái, tối ưu mobile */
@@ -1570,6 +1561,7 @@
       .returning-guest-greeting .greeting-subtitle { font-size: .66rem; }
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 
 <body>
@@ -1647,9 +1639,15 @@
         Mở Thiệp
       </button>
     </div>
+    <nav class="site-links" aria-label="Điều hướng các trang lễ tốt nghiệp">
+      <a href="index.html?mo-thiep=1" aria-current="page">Mở phong bì</a>
+      <a href="thiep.html">Thiệp tốt nghiệp</a>
+      <a href="loi-cam-on.html">Bầu trời lời chúc</a>
+    </nav>
   </div>
 
   <script>
+    const siteFont = getComputedStyle(document.documentElement).getPropertyValue('--site-font').trim();
     const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pointerGlow = document.getElementById('pointer-glow');
@@ -1722,27 +1720,19 @@
     setInterval(tickCountdown, 1000);
 
     if (isFinePointer && !prefersReducedMotion) {
-      const contentEl = document.querySelector('.content');
       const btnWrap = document.querySelector('.btn-wrap');
-      let tx = 0, ty = 0, ctx2 = 0, cty = 0;
       let bx = 0, by = 0, cbx = 0, cby = 0;
 
       document.addEventListener('mousemove', (e) => {
-        const nx = (e.clientX / innerWidth - 0.5) * 2;
-        const ny = (e.clientY / innerHeight - 0.5) * 2;
-        tx = nx * 6; ty = ny * -6;
-
         const rect = btnWrap.getBoundingClientRect();
         const dx = e.clientX - (rect.left + rect.width / 2);
         const dy = e.clientY - (rect.top + rect.height / 2);
         const dist = Math.hypot(dx, dy);
-        if (dist < 140) { bx = (dx / dist) * 8 * (1 - dist / 140); by = (dy / dist) * 8 * (1 - dist / 140); }
+        if (dist > 0 && dist < 140) { bx = (dx / dist) * 8 * (1 - dist / 140); by = (dy / dist) * 8 * (1 - dist / 140); }
         else { bx = 0; by = 0; }
       });
 
       function raf() {
-        ctx2 += (tx - ctx2) * 0.08; cty += (ty - cty) * 0.08;
-        contentEl.style.transform = `perspective(900px) rotateX(${cty}deg) rotateY(${ctx2}deg)`;
         cbx += (bx - cbx) * 0.15; cby += (by - cby) * 0.15;
         btnWrap.style.transform = `translate(${cbx}px, ${cby}px)`;
         requestAnimationFrame(raf);
@@ -1804,7 +1794,7 @@
           mCtx.fillStyle = 'rgba(0,0,0,0.07)';
           mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
           mCtx.globalCompositeOperation = 'source-over';
-          mCtx.font = fontSize + 'px monospace';
+          mCtx.font = fontSize + 'px ' + siteFont;
           for (let i = 0; i < mCols; i++) {
             const g = glyphs[Math.floor(Math.random() * glyphs.length)];
             mCtx.fillStyle = Math.random() > 0.94 ? '#8a6500' : '#c9971a';

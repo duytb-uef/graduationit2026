@@ -82,7 +82,7 @@
       opacity: 0;
     }
 
-    .sky-entered .sky-reveal { animation: reveal-sky 1.45s ease-out both; }
+    .sky-entered .sky-reveal { animation: reveal-sky 1.6s ease-out both; }
 
     @keyframes shoot {
       0%, 18% { opacity: 0; transform: translate(0, 0) rotate(30deg); }
@@ -268,7 +268,7 @@
       font-size: clamp(.86rem, 2vw, 1.3rem);
       font-weight: 650;
       letter-spacing: .045em;
-      text-shadow: 0 0 16px #c8a45d60, 0 2px 6px #100905;
+      text-shadow: 0 1px 2px #100905, 0 2px 7px #100905, 0 0 16px #c8a45d60;
     }
 
     body.motion-paused .meteor { animation-play-state: paused; }
@@ -290,6 +290,165 @@
     }
 
     dialog::backdrop { background: #100a077a; }
+
+    #giftDialog {
+      position: fixed;
+      inset: 0;
+      width: min(100% - 32px, 440px);
+      height: fit-content;
+      margin: auto;
+      padding: 26px 12px;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    #giftDialog::backdrop {
+      background: radial-gradient(ellipse at center, #26190d7a, #100906e6 78%);
+    }
+
+    .gift-open {
+      display: grid;
+      justify-items: center;
+      width: min(100%, 260px);
+      margin: auto;
+      padding: 12px;
+      gap: 14px;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      color: var(--starlight);
+      letter-spacing: .12em;
+    }
+
+    .gift-art {
+      --gift-size: clamp(104px, 33vw, 148px);
+      --gift-half: calc(var(--gift-size) / 2);
+      position: relative;
+      display: block;
+      width: clamp(142px, 46vw, 208px);
+      height: clamp(174px, 52vw, 226px);
+      isolation: isolate;
+      perspective: 700px;
+    }
+
+    .gift-art::before {
+      position: absolute;
+      z-index: -1;
+      inset: -24%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f3c76c61, #c8a45d1c 48%, transparent 69%);
+      content: '';
+    }
+
+    .gift-cube {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      width: var(--gift-size);
+      height: var(--gift-size);
+      transform: translate(-50%, -50%) rotateX(-22deg) rotateY(-34deg);
+      transform-style: preserve-3d;
+      animation: gift-turn 2.58s linear both;
+    }
+
+    #giftDialog.is-opening .gift-cube { animation-play-state: paused; }
+
+    @keyframes gift-turn {
+      0% { transform: translate(-50%, -50%) rotateX(-22deg) rotateY(-34deg); }
+      25% { transform: translate(-50%, calc(-50% - 9px)) rotateX(-16deg) rotateY(56deg); }
+      50% { transform: translate(-50%, calc(-50% - 14px)) rotateX(-24deg) rotateY(146deg); }
+      75% { transform: translate(-50%, calc(-50% - 9px)) rotateX(-29deg) rotateY(236deg); }
+      100% { transform: translate(-50%, -50%) rotateX(-22deg) rotateY(326deg); }
+    }
+
+    .gift-face, .gift-lid {
+      position: absolute;
+      inset: 0;
+      display: block;
+      border: 1px solid #fff0c293;
+      background:
+        linear-gradient(90deg, transparent 41%, #a16c2e 41%, #e9bd67 50%, #a16c2e 59%, transparent 59%),
+        linear-gradient(135deg, var(--face-light, #fff4cf), var(--face-dark, #c18a43));
+      box-shadow: inset 0 0 0 3px #fff0c22b;
+    }
+
+    .gift-front { transform: translateZ(var(--gift-half)); }
+    .gift-back { transform: rotateY(180deg) translateZ(var(--gift-half)); }
+    .gift-left { transform: rotateY(-90deg) translateZ(var(--gift-half)); }
+    .gift-right {
+      --face-light: #edcc8e;
+      --face-dark: #956130;
+      transform: rotateY(90deg) translateZ(var(--gift-half));
+    }
+
+    .gift-bottom {
+      --face-light: #bc8246;
+      --face-dark: #754623;
+      transform: rotateX(-90deg) translateZ(var(--gift-half));
+    }
+
+    .gift-lid {
+      --lid-angle: 90deg;
+      --face-light: #fff7d8;
+      --face-dark: #e0af62;
+      transform: translate3d(0, calc(-1 * var(--gift-half)), calc(-1 * var(--gift-half)))
+        rotateX(var(--lid-angle)) translateY(var(--gift-half));
+      transition: transform .42s cubic-bezier(.18, .75, .25, 1);
+    }
+
+    .gift-lid::before, .gift-lid::after {
+      position: absolute;
+      top: 38%;
+      width: 27%;
+      height: 22%;
+      border: 4px solid #d6a957;
+      border-radius: 65% 65% 12% 65%;
+      content: '';
+    }
+
+    .gift-lid::before { right: 48%; transform: rotate(18deg); }
+    .gift-lid::after { left: 48%; transform: scaleX(-1) rotate(18deg); }
+
+    #giftDialog.is-opening .gift-lid { --lid-angle: 158deg; }
+
+    #giftDialog.is-opening .gift-art::before {
+      animation: gift-glow .42s ease-out both;
+    }
+
+    @keyframes gift-glow {
+      from { transform: scale(.85); opacity: .6; }
+      to { transform: scale(1.8); opacity: 1; }
+    }
+
+    .gift-burst {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .gift-particle {
+      position: absolute;
+      top: 38%;
+      left: 50%;
+      width: var(--particle-size);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffedba;
+      box-shadow: 0 0 8px 1px #e8ba6b;
+      opacity: 0;
+    }
+
+    #giftDialog.is-opening .gift-particle {
+      animation: gift-sparks .42s cubic-bezier(.12, .72, .24, 1) var(--particle-delay) both;
+    }
+
+    @keyframes gift-sparks {
+      0% { opacity: 0; transform: translate(0, 0) scale(.3); }
+      20% { opacity: .96; }
+      80% { opacity: .7; }
+      100% { opacity: 0; transform: translate(var(--particle-x), var(--particle-y)) scale(.4); }
+    }
 
     #thanksDialog {
       position: fixed;
@@ -332,12 +491,41 @@
       content: '';
     }
 
+    .thanks-seal {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 15px;
+      border: 1px solid #ad843a;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #fff4d3 36%, transparent 37%),
+        linear-gradient(145deg, #f9e6b8, #d6ae62);
+      box-shadow: inset 0 0 0 3px #fff2d595, 0 4px 14px #a17b3928;
+    }
+
+    .thanks-seal::before {
+      width: 20px;
+      height: 20px;
+      background: #76521d;
+      clip-path: polygon(50% 0%, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0% 50%, 40% 38%);
+      content: '';
+    }
+
     .thanks-content h2 {
-      max-width: 15ch;
       margin-inline: auto;
       line-height: 1.12;
       text-wrap: balance;
-      font-size: clamp(1.65rem, 5vw, 3.1rem);
+      font-size: clamp(1.38rem, 4.7vw, 2.95rem);
+    }
+
+    .thanks-content h2 span {
+      display: block;
+    }
+
+    .thanks-content h2 span:last-child {
+      color: #805a1d;
     }
 
     .thanks-content h2::after {
@@ -354,7 +542,7 @@
 
     .thanks-content p {
       max-width: 47ch;
-      margin: 0 auto 12px;
+      margin: 0 auto 14px;
       font-size: clamp(.82rem, 2vw, .94rem);
       line-height: 1.68;
     }
@@ -363,8 +551,20 @@
     .thanks-content .site-links { justify-content: center; margin: 10px 0 0; padding: 0; }
     .thanks-content .site-links a { min-height: 36px; border-color: transparent; background: transparent; padding: 4px 8px; }
     .thanks-content .site-links a:hover { color: #7d5815; text-decoration: underline; }
-    #wishDialog form { margin: 0 0 10px; text-align: right; }
-    #wishQuote { margin: 16px 0 4px; white-space: pre-wrap; }
+    #wishDialog {
+      background: radial-gradient(ellipse at top left, #eed9a680, transparent 65%), var(--ivory);
+      box-shadow: inset 0 0 0 5px #fff6e361, 0 24px 85px #130c07b0;
+    }
+
+    #wishDialog form { margin: 0 0 12px; text-align: right; }
+    #wishAuthor { text-wrap: balance; }
+    #wishQuote {
+      margin: 16px 0 4px;
+      padding: 5px 0 5px 15px;
+      border-left: 2px solid var(--gold);
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
 
     .wish-preview {
       position: fixed;
@@ -390,8 +590,15 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .wish-preview strong { display: block; color: var(--ink); border-bottom: 1px solid #c8a45d65; padding-bottom: 5px; }
-    .wish-preview p { margin: 4px 0 0; white-space: pre-wrap; }
+    .wish-preview strong {
+      display: block;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #c8a45d65;
+      color: #664311;
+      line-height: 1.35;
+    }
+
+    .wish-preview p { margin: 7px 0 0; line-height: 1.63; white-space: pre-wrap; }
 
     .thanks-content .signature {
       margin-top: 17px;
@@ -412,7 +619,11 @@
     .enter-sky:hover { background: #ead098; }
 
     @media (prefers-reduced-motion: reduce) {
+      .gift-lid { transition: none; }
       .page-nav.site-links a { transition: none; }
+      .gift-cube,
+      #giftDialog.is-opening .gift-particle,
+      #giftDialog.is-opening .gift-art::before,
       #thanksDialog[open],
       .wish-preview:not([hidden]),
       .wish-point[aria-describedby="wishPreview"] .wish-spark::after { animation: none; }
@@ -444,9 +655,30 @@
 
   <audio id="skyAudio" src="music/camon.m4a" preload="auto" autoplay loop></audio>
 
+  <dialog id="giftDialog" aria-label="Hộp quà">
+    <button id="openGift" class="gift-open" type="button" autofocus>
+      <span class="gift-art" aria-hidden="true">
+        <span class="gift-cube">
+          <span class="gift-face gift-front"></span>
+          <span class="gift-face gift-right"></span>
+          <span class="gift-face gift-back"></span>
+          <span class="gift-face gift-left"></span>
+          <span class="gift-face gift-bottom"></span>
+          <span class="gift-lid"></span>
+        </span>
+        <span id="giftBurst" class="gift-burst"></span>
+      </span>
+      Mở quà
+    </button>
+  </dialog>
+
   <dialog id="thanksDialog" aria-labelledby="thanksTitle">
     <div class="thanks-content">
-      <h2 id="thanksTitle">Gửi mọi người một lời cảm ơn</h2>
+      <span class="thanks-seal" aria-hidden="true"></span>
+      <h2 id="thanksTitle">
+        <span>Gửi mọi người</span>
+        <span>một lời cảm ơn</span>
+      </h2>
       <p>Nếu mỗi lời chúc là một ngôi sao, thì ngày tốt nghiệp của mình đã có cả một bầu trời lấp lánh.</p>
       <p>Cảm ơn mọi người đã nhớ đến mình và gửi những lời chúc dễ thương. Đọc từng lời nhắn, mình thấy vui vì được chia sẻ cột mốc này với mọi người. Mình gửi lại mỗi người một ngôi sao may mắn nhé!</p>
       <p class="signature">— Bảo Duy</p>
@@ -478,6 +710,7 @@
     const context = canvas.getContext('2d');
     const statusText = document.getElementById('wishStatus');
     const retry = document.getElementById('retryWishes');
+    const gift = document.getElementById('giftDialog');
     const thanks = document.getElementById('thanksDialog');
     const wishDialog = document.getElementById('wishDialog');
     const preview = document.getElementById('wishPreview');
@@ -497,6 +730,8 @@
     let height = 1;
     let focal = 1;
     let lastFrame = null;
+    let skyOpenedAt = null;
+    const skyRevealDuration = 1600;
     let previewAnchor = null;
     let coastYaw = 0;
     let coastPitch = 0;
@@ -568,35 +803,109 @@
     }
 
     function updateMotion() {
-      document.body.classList.toggle('motion-paused', motionPaused || thanks.open || wishDialog.open);
+      document.body.classList.toggle('motion-paused', motionPaused || gift.open || thanks.open || wishDialog.open);
     }
 
-    function drawSky(time = 0) {
+    function makeGalaxy() {
+      const sprite = document.createElement('canvas');
+      sprite.width = 900;
+      sprite.height = 520;
+      const paint = sprite.getContext('2d');
+      if (!paint) return null;
+      paint.translate(450, 260);
+      paint.scale(1, .59);
+
+      const dust = paint.createRadialGradient(0, 0, 15, 0, 0, 405);
+      dust.addColorStop(0, '#ffdf9570');
+      dust.addColorStop(.24, '#d6a46b48');
+      dust.addColorStop(.56, '#ad677530');
+      dust.addColorStop(1, '#ad677500');
+      paint.fillStyle = dust;
+      paint.fillRect(-410, -410, 820, 820);
+
+      // Cache the spiral once; rotating the sky only reprojects the finished image.
+      const armColors = ['#ffe5af', '#eac287', '#d49b67', '#a97687'];
+      for (let index = 0; index < 4800; index += 1) {
+        const spread = (index * .754877666) % 1;
+        const radius = 15 + 390 * Math.pow(spread, 1.3);
+        const jitter = Math.sin(index * 2.72) * Math.sin(index * .513);
+        const angle = radius / 68 + (index % 3) * fullTurn / 3 + jitter * (.36 + radius / 730);
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        const size = .6 + (index % 17 === 0 ? 2.2 : index % 5 * .2);
+        paint.globalAlpha = (.2 + index % 11 * .042) * (1 - radius / 470);
+        paint.fillStyle = armColors[index % armColors.length];
+        paint.fillRect(x, y, size, size);
+      }
+
+      paint.globalAlpha = 1;
+      const core = paint.createRadialGradient(0, 0, 0, 0, 0, 88);
+      core.addColorStop(0, '#fff8dce8');
+      core.addColorStop(.2, '#ffe09a92');
+      core.addColorStop(.6, '#dca76d38');
+      core.addColorStop(1, '#dca76d00');
+      paint.fillStyle = core;
+      paint.fillRect(-90, -90, 180, 180);
+      return sprite;
+    }
+
+    const galaxy = context ? makeGalaxy() : null;
+    const galaxyCenter = { x: .59, y: .14, z: .795 };
+
+    function drawSky(time = performance.now()) {
       const cosYaw = Math.cos(yaw);
       const sinYaw = Math.sin(yaw);
       const cosPitch = Math.cos(pitch);
       const sinPitch = Math.sin(pitch);
+      const revealAge = skyOpenedAt === null ? Infinity : time - skyOpenedAt;
+      const revealing = !motionPaused && revealAge >= 0 && revealAge < skyRevealDuration;
+      const revealProgress = revealing ? revealAge / skyRevealDuration : 1;
+      const revealStrength = revealing ? Math.sin(Math.PI * revealProgress) * (1 - revealProgress * .65) : 0;
+      const viewFocal = focal * (1 + .5 * Math.pow(1 - revealProgress, 3));
 
-      function project({ x, y, z }) {
+      function project({ x, y, z }, margin = 20) {
         const across = x * cosYaw - z * sinYaw;
         const depth = x * sinYaw + z * cosYaw;
         const front = y * sinPitch + depth * cosPitch;
         if (front <= .1) return null;
         const vertical = y * cosPitch - depth * sinPitch;
-        const px = width / 2 + across * focal / front;
-        const py = height / 2 - vertical * focal / front;
-        if (px < -20 || px > width + 20 || py < -20 || py > height + 20) return null;
+        const px = width / 2 + across * viewFocal / front;
+        const py = height / 2 - vertical * viewFocal / front;
+        if (px < -margin || px > width + margin || py < -margin || py > height + margin) return null;
         return { px, py, front };
       }
 
       if (context) {
         context.clearRect(0, 0, width, height);
+        const galaxySize = Math.min(width * 1.24, height * 1.58);
+        const projectedGalaxy = project(galaxyCenter, galaxySize * .65);
+        if (galaxy && projectedGalaxy && projectedGalaxy.front > .18) {
+          context.save();
+          context.translate(projectedGalaxy.px, projectedGalaxy.py);
+          context.rotate(-.46 + Math.sin(yaw) * .16);
+          context.globalCompositeOperation = 'screen';
+          context.globalAlpha = Math.min(1, (projectedGalaxy.front - .18) * 1.5);
+          const size = galaxySize * viewFocal / focal;
+          context.drawImage(galaxy, -size / 2, -size * .29, size, size * .58);
+          context.restore();
+        }
         for (const star of stars) {
           const pixel = project(star);
           if (!pixel) continue;
           const phase = (pixel.px + pixel.py) * .023;
           context.globalAlpha = star.brightness * (motionPaused ? .9 : .82 + .18 * Math.sin(time * .0015 + phase));
           context.fillStyle = star.color;
+          if (revealing && star.radius >= 1.25) {
+            const dx = pixel.px - width / 2;
+            const dy = pixel.py - height / 2;
+            const streak = revealStrength * .38;
+            context.strokeStyle = star.color;
+            context.lineWidth = star.radius * .88;
+            context.beginPath();
+            context.moveTo(pixel.px - dx * streak, pixel.py - dy * streak);
+            context.lineTo(pixel.px + dx * streak, pixel.py + dy * streak);
+            context.stroke();
+          }
           context.beginPath();
           context.arc(pixel.px, pixel.py, star.radius, 0, fullTurn);
           context.fill();
@@ -659,8 +968,8 @@
       const elapsed = lastFrame === null ? 0 : time - lastFrame;
       if (lastFrame === null || elapsed >= 32) {
         lastFrame = time;
-        if (!motionPaused && !thanks.open && !wishDialog.open && !drag && !overName &&
-            !sky.querySelector(':focus-visible')) {
+        const showingSky = !motionPaused && !gift.open && !thanks.open && !wishDialog.open;
+        if (showingSky && !drag && !overName && !sky.querySelector(':focus-visible')) {
           const step = Math.min(elapsed, 48);
           const coasting = Math.hypot(coastYaw, coastPitch) > .00004;
           if (coasting) {
@@ -672,6 +981,8 @@
             yaw = (yaw + step * .00012) % fullTurn;
             drawSky(time);
           }
+        } else if (showingSky && skyOpenedAt !== null && time - skyOpenedAt <= skyRevealDuration + 48) {
+          drawSky(time);
         }
       }
       requestAnimationFrame(animateSky);
@@ -821,17 +1132,56 @@
       updateMotion();
     });
     thanks.addEventListener('close', () => {
-      if (!motionPaused) document.body.classList.add('sky-entered');
+      if (!motionPaused) {
+        skyOpenedAt = performance.now();
+        document.body.classList.add('sky-entered');
+      }
     }, { once: true });
     thanks.addEventListener('close', updateMotion);
     wishDialog.addEventListener('close', updateMotion);
     const audio = document.getElementById('skyAudio');
-    document.getElementById('enterSkyForm').addEventListener('submit', () => {
+    function startAudio() {
       if (audio.paused) audio.play().catch(error => console.warn('Không phát được nhạc nền:', error));
-    }, { once: true });
+    }
+    document.getElementById('enterSkyForm').addEventListener('submit', startAudio, { once: true });
+
+    const giftDuration = 3000;
+    const lidDuration = 420;
+    const giftBurst = document.getElementById('giftBurst');
+    for (let index = 0; index < 34; index += 1) {
+      const spark = document.createElement('span');
+      const angle = index * goldenAngle;
+      const distance = 68 + index % 8 * 11;
+      spark.className = 'gift-particle';
+      spark.style.setProperty('--particle-x', Math.round(Math.cos(angle) * distance) + 'px');
+      spark.style.setProperty('--particle-y', Math.round(Math.sin(angle) * distance * .85 - 40) + 'px');
+      spark.style.setProperty('--particle-size', (2 + index % 5) + 'px');
+      spark.style.setProperty('--particle-delay', (index % 5 * 9) + 'ms');
+      giftBurst.append(spark);
+    }
+    let giftTimer;
+    function openGift() {
+      if (!gift.open || gift.classList.contains('is-opening')) return;
+      clearTimeout(giftTimer);
+      gift.classList.add('is-opening');
+      setTimeout(() => {
+        gift.close();
+        thanks.showModal();
+        updateMotion();
+      }, motionPaused ? 0 : lidDuration);
+    }
 
     retry.addEventListener('click', loadWishes);
-    thanks.showModal();
+    document.getElementById('openGift').addEventListener('click', () => {
+      startAudio();
+      openGift();
+    });
+    gift.addEventListener('cancel', event => {
+      event.preventDefault();
+      openGift();
+    });
+    gift.showModal();
+    giftTimer = setTimeout(openGift, giftDuration - (motionPaused ? 0 : lidDuration));
     updateMotion();
     requestAnimationFrame(animateSky);
     loadWishes();

@@ -628,6 +628,171 @@
       .wish-preview:not([hidden]),
       .wish-point[aria-describedby="wishPreview"] .wish-spark::after { animation: none; }
     }
+    /* Celestial gift and stationery */
+    body:has(#giftDialog[open], #thanksDialog[open]) main { visibility: hidden; }
+    #giftDialog, #thanksDialog { color-scheme: light; }
+    #giftDialog { overflow: visible; }
+    #giftDialog::backdrop, #thanksDialog::backdrop { background: transparent; }
+    .gift-open:focus:not(:focus-visible), .enter-sky:focus:not(:focus-visible) { outline: none; }
+    .gift-open { gap: 36px; font-size: .82rem; letter-spacing: .24em; }
+    .gift-caption {
+      padding: 9px 22px;
+      border-radius: 24px;
+      border: 1px solid #f4cc7b80;
+      background: #231508de;
+      box-shadow: inset 0 0 14px #f9cc7430;
+    }
+    .gift-cube { animation: gift-turn 2.4s cubic-bezier(.4,0,.22,1) both; }
+    .gift-art { animation: anticipation 2.4s both; }
+    @keyframes anticipation {
+      0% { transform: scale(.48) translateY(25%); opacity: 0; }
+      22%, 78% { transform: scale(1); opacity: 1; }
+      83%, 93% { transform: rotate(4deg); }
+      88%, 98% { transform: rotate(-4deg); }
+    }
+    .gift-face, .gift-lid {
+      --ribbon: linear-gradient(90deg,transparent 40%,#85501d 40%,#fed985 42%,#fff4bd 45%,#d3993b 52%,#99611e 57%,#ffdf84 59%,transparent 60%);
+      background: var(--ribbon),
+        linear-gradient(#ffe59b55,#9c5d171f 17%,#47220180 18%,transparent 23%),
+        radial-gradient(#dbb86773 .8px,transparent 1px) 0 0/12px 12px,
+        linear-gradient(125deg,#764127,#391c13 60%,#201009);
+      box-shadow: inset 0 0 0 4px #441e0e,inset 0 0 0 5px #dba75c;
+    }
+    .gift-front::before, .gift-back::before {
+      content: '✦';
+      display: grid;
+      place-items: center;
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%,-50%);
+      width: 30%;
+      aspect-ratio: 1;
+      font-size: 24px;
+      border-radius: 50%;
+      color: #683409;
+      background: linear-gradient(130deg,#c08027,#fff3af,#c27c21);
+      box-shadow: 0 3px 6px #17060077,inset 0 0 0 3px #ffeda9,inset 0 0 0 4px #a86914;
+    }
+    .gift-lid {
+      transform-style: preserve-3d;
+      background: var(--ribbon),linear-gradient(transparent 40%,#fbe292 40%,#b17920 58%,transparent 60%),linear-gradient(130deg,#945736,#391709);
+      transition-duration: .56s;
+    }
+    .gift-lid::before,.gift-lid::after {
+      top: 34%;
+      width: 35%;
+      height: 28%;
+      border: 7px solid #f7cf6c;
+      border-bottom-color: #b6731d;
+      border-top-color: #fff5b8;
+      background: linear-gradient(45deg,#935015,#ffda79 65%,#a35b11);
+      transform-origin: bottom;
+      box-shadow: inset 0 0 9px #5a200c;
+    }
+    .gift-lid::before { transform: translateZ(3px) rotateX(-65deg) rotate(22deg); }
+    .gift-lid::after { transform: translateZ(3px) rotateX(-65deg) scaleX(-1) rotate(22deg); }
+    .is-opening .gift-art { animation: release .6s ease-in both; }
+    @keyframes release {
+      42% { transform: translateY(-9%) scale(1.08); }
+      100% { opacity: 0; transform: translateY(18%) scale(.65); }
+    }
+    .is-opening .gift-caption { opacity: 0; }
+    #thanksDialog {
+      border-radius: 28px;
+      border: 2px solid #e3bd76;
+      background:
+        radial-gradient(ellipse at 50% 0%, #fffef8, transparent 65%),
+        linear-gradient(117deg,#f1dbac,#fff9eb 19%,#fffdf6 70%,#f4dfb3);
+      box-shadow: 0 25px 65px #090301a6,0 0 56px #ffbb4533;
+    }
+    .thanks-content { padding: clamp(26px,4vh,44px) clamp(21px,5vw,52px) 16px; }
+    .thanks-content::before { border-color: #bd8a37a6; border-radius: 21px; inset: 8px; }
+    .thanks-content::after {
+      content: '';
+      position: absolute;
+      inset: 13px;
+      pointer-events: none;
+      border: 1px solid #be914630;
+      border-radius: 17px;
+    }
+    .thanks-seal {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(130deg,#89511e,#fbe8a5 35%,#b27a2c 70%,#ebc36c);
+      box-shadow: inset 0 0 0 3px #ffeab2,inset 0 0 0 5px #9e6a21,0 5px 12px #9e671835;
+    }
+    .thanks-seal::before { width: 36px; height: 36px; background: #522f0e; }
+    .thanks-seal::after {
+      content: '';
+      position: absolute;
+      width: 27px;
+      height: 27px;
+      rotate: 45deg;
+      background: #fff3ba;
+      clip-path: polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);
+    }
+    .thanks-content p { text-wrap: pretty; }
+    .thanks-content .signature { font-style: normal; letter-spacing: .18em; }
+    .enter-sky {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(115deg,#261408,#62401c,#2d1708);
+      color: #ffedbd;
+      border: 1px solid #99631c;
+      font-weight: 400;
+      box-shadow: inset 0 0 0 3px #f5cd83,0 6px 16px #8b591e40;
+      transition: transform .25s;
+    }
+    .enter-sky:hover { background: #46220a; transform: translateY(-2px); }
+    .enter-sky::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg,transparent 38%,#ffeda851 50%,transparent 62%);
+      animation: sweep 4s 1.3s infinite both;
+    }
+    @keyframes sweep { from { transform: translateX(-100%); } 45%,to { transform: translateX(100%); } }
+    .thanks-content h2 span:last-child {
+      background: linear-gradient(110deg,#73420c 32%,#cb943b 48%,#73420c 64%) 100% 0/300% 100%;
+      background-clip: text;
+      color: transparent;
+      padding-top: .18em;
+      margin-top: -.18em;
+    }
+    @keyframes foil { to { background-position: 0 0; } }
+    #thanksDialog[open] { animation: unfold .72s cubic-bezier(.22,.8,.25,1) both; }
+    @keyframes unfold {
+      from { opacity: 0; transform: perspective(950px) translateY(10%) rotateX(24deg) scale(.65); }
+      to { opacity: 1; transform: none; }
+    }
+    .thanks-content h2 span,.thanks-content p,.thanks-content form,.thanks-content nav {
+      animation: letter-arrive .6s var(--wait,.16s) ease-out backwards;
+    }
+    .thanks-content h2 span:last-child { animation: letter-arrive .6s .26s backwards, foil 3s .35s both; }
+    .thanks-content p { --wait: .42s; }
+    .thanks-content p + p { --wait: .56s; }
+    .thanks-content .signature { --wait: .7s; }
+    .thanks-content form,.thanks-content nav { --wait: .82s; }
+    .wish-spark::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      background: #fff7df;
+      clip-path: polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);
+    }
+    .wish-point { align-items: center; }
+    .sky-entered .page-nav,.sky-entered .sky-status { animation: letter-arrive .55s .8s backwards; }
+    @media (max-width: 480px), (max-height: 700px) {
+      .thanks-seal { width: 42px; height: 42px; margin-bottom: 10px; }
+      .thanks-seal::before { width: 26px; height: 26px; }
+      .thanks-content p { line-height: 1.52; margin-bottom: 9px; }
+      .thanks-content .site-links a { font-size: .72rem; padding-inline: 4px; }
+      .enter-sky { font-size: .87rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
   <link rel="stylesheet" href="site.css">
 </head>
@@ -668,7 +833,7 @@
         </span>
         <span id="giftBurst" class="gift-burst"></span>
       </span>
-      Mở quà
+      <span class="gift-caption">Mở quà</span>
     </button>
   </dialog>
 
@@ -852,6 +1017,118 @@
     const galaxy = context ? makeGalaxy() : null;
     const galaxyCenter = { x: .59, y: .14, z: .795 };
 
+    // Sample the soundtrack once. Native playback stays independent of Web Audio.
+    let envelope;
+    async function sampleMusic() {
+      if (!window.OfflineAudioContext || motionPaused) return;
+      try {
+        const data = await fetch(audio.src);
+        const decoder = new OfflineAudioContext(1, 1, 12000);
+        const buffer = await decoder.decodeAudioData(await data.arrayBuffer());
+        const samples = buffer.getChannelData(0);
+        const stride = Math.round(buffer.sampleRate / 30);
+        envelope = new Float32Array(Math.floor(samples.length / stride));
+        for (let i = 0; i < envelope.length; i++) {
+          let sum = 0;
+          for (let j = 0; j < stride; j++) sum += samples[i * stride + j] ** 2;
+          envelope[i] = Math.min(1, Math.sqrt(sum / stride) * 4);
+        }
+      } catch { /* Unsupported decoding leaves the ambient motion intact. */ }
+    }
+
+    const trail = [];
+    let openingAt = null;
+    let pulse = 0;
+    document.addEventListener('pointermove', event => {
+      if (motionPaused || event.pointerType === 'touch') return;
+      if (trail.length >= 38) trail.shift();
+      trail.push({ x: event.clientX, y: event.clientY, born: performance.now() });
+    }, { passive: true });
+
+    function drawLight(time, progress) {
+      const c = context;
+      const t = motionPaused ? 0 : time / 1000;
+      const opening = openingAt === null || motionPaused ? 0 : Math.max(0, (time - openingAt) / lidDuration);
+      const beat = audio.paused || motionPaused ? 0 : envelope?.[Math.floor(audio.currentTime * 30)] || 0;
+      pulse += (beat - pulse) * .32;
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.translate(width / 2, height / 2);
+      if (gift.open || thanks.open) {
+        // Tilted orbital dial, with two counter-rotating streams of stardust.
+        const spread = motionPaused ? Number(thanks.open) : Math.min(1, opening / 1.6);
+        const radius = Math.min(width * .43, height * .34, 258) * (1 + .04 * pulse)
+          + Math.min(width, height) * .33 * spread;
+        c.save();
+        c.rotate(-.32);
+        c.strokeStyle = '#ebba69';
+        for (const ring of [.88, .98, 1, 1.15]) {
+          c.globalAlpha = ring === 1 ? .52 : .21;
+          c.beginPath();
+          c.arc(0, 0, radius * ring, 0, fullTurn);
+          c.stroke();
+        }
+        c.save();
+        c.rotate(t * .09);
+        for (let i = 0; i < 120; i++) {
+          c.rotate(fullTurn / 120);
+          c.globalAlpha = i % 5 ? .27 : .74;
+          c.fillStyle = '#ffda87';
+          c.fillRect(radius, 0, i % 5 ? 4 : 12, 1);
+          if (!(i % 10)) c.fillRect(radius + 19, -2, 4, 4);
+        }
+        c.restore();
+        for (let i = 0; i < 920; i++) {
+          const a = i * goldenAngle + t * (i % 2 ? .27 : -.19);
+          const r = radius * (1.65 + .38 * Math.sin(i * 32.1) + .22 * Math.sin(i * 4.17));
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * radius * .52 + Math.sin(i * 78) * (i % 38);
+          c.globalAlpha = .2 + .38 * (1 + Math.sin(t * 2 + i));
+          c.fillStyle = i % 4 ? '#efad52' : '#fff4ba';
+          const size = i % 16 ? 1.2 : 2.6 + pulse;
+          c.fillRect(x,y,size,size);
+        }
+        c.restore();
+        if (opening > 0 && opening < 2) {
+          const glow = c.createRadialGradient(0,0,0,0,0,Math.max(width,height) * .65);
+          glow.addColorStop(0,'#fff9e4');
+          glow.addColorStop(.36,'#ffa632ad');
+          glow.addColorStop(1,'#cd792000');
+          c.globalAlpha = Math.sin(opening * Math.PI / 2) ** 3;
+          c.fillStyle = glow;
+          c.fillRect(-width/2,-height/2,width,height);
+        }
+      } else if (progress < 1) {
+        const distance = Math.hypot(width,height) / 2;
+        c.rotate(progress * .36);
+        c.strokeStyle = '#ffd88b';
+        for (let i = 0; i < 240; i++) {
+          const z = (progress * 1.4 + i * .618) % 1;
+          const r = distance * z ** 3;
+          c.rotate(goldenAngle);
+          c.lineWidth = .5 + z;
+          c.globalAlpha = Math.sin(Math.PI * progress) * z;
+          c.beginPath();
+          c.moveTo(r,0);
+          c.lineTo(r * (1.12 + .55 * (1-progress)),0);
+          c.stroke();
+        }
+      }
+      c.restore();
+      c.save();
+      c.fillStyle = '#ffe6a0';
+      while (trail.length && time - trail[0].born > 650) trail.shift();
+      for (const dot of trail) {
+        const age = Math.max(0, time - dot.born) / 650;
+        const size = (1 - age) * 3;
+        c.globalAlpha = (1 - age) * .85;
+        const x = dot.x + Math.sin(dot.born) * age * 34;
+        const y = dot.y - 38 * age;
+        c.fillRect(x-size,y,size*2,1);
+        c.fillRect(x,y-size,1,size*2);
+      }
+      c.restore();
+    }
     function drawSky(time = performance.now()) {
       const cosYaw = Math.cos(yaw);
       const sinYaw = Math.sin(yaw);
@@ -885,7 +1162,7 @@
           context.rotate(-.46 + Math.sin(yaw) * .16);
           context.globalCompositeOperation = 'screen';
           context.globalAlpha = Math.min(1, (projectedGalaxy.front - .18) * 1.5);
-          const size = galaxySize * viewFocal / focal;
+          const size = galaxySize * viewFocal / focal * (1 + pulse * .035);
           context.drawImage(galaxy, -size / 2, -size * .29, size, size * .58);
           context.restore();
         }
@@ -907,7 +1184,7 @@
             context.stroke();
           }
           context.beginPath();
-          context.arc(pixel.px, pixel.py, star.radius, 0, fullTurn);
+          context.arc(pixel.px, pixel.py, star.radius * (1 + pulse * .48), 0, fullTurn);
           context.fill();
           if (star.glint) {
             context.fillRect(pixel.px - 5, pixel.py - .35, 10, .7);
@@ -917,11 +1194,19 @@
         context.globalAlpha = 1;
       }
 
+      if (context) drawLight(time, revealProgress);
+      if (gift.open || thanks.open) return;
       const visible = [];
       for (const point of points) {
-        const pixel = project(point);
+        const pixel = project(point, 0);
         point.button.classList.toggle('is-offscreen', !pixel);
-        if (pixel) visible.push({ ...point, ...pixel });
+        if (!pixel) continue;
+        // Keep the complete label within the sky, clear of the links and instructions.
+        const scale = .71 + pixel.front * .39;
+        const room = Math.max(0, width - point.labelWidth * scale - 16);
+        const px = 8 + 14 * scale + pixel.px / width * room;
+        const py = 98 + pixel.py / height * Math.max(0, height - 184);
+        visible.push({ ...point, px, py, scale, front: pixel.front });
       }
 
       const highlighted = previewAnchor && visible.find(point => point.button === previewAnchor);
@@ -944,16 +1229,16 @@
 
       visible.sort((first, second) => second.front - first.front);
       const labels = [];
-      for (const { button, labelWidth, px, py, front } of visible) {
-        const scale = .71 + front * .39;
-        const box = { left: px - 5, right: px + labelWidth * scale, top: py - 18, bottom: py + 18 };
+      for (const { button, labelWidth, labelHeight, px, py, front, scale } of visible) {
+        const halfHeight = labelHeight * scale / 2;
+        const box = { left: px - 14, right: px + labelWidth * scale, top: py - halfHeight, bottom: py + halfHeight };
         const overlaps = labels.some(other =>
           box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top
         );
         if (!overlaps) labels.push(box);
         button.classList.toggle('is-distant', overlaps);
-        button.style.transform = 'translate(' + (px - 14) + 'px, ' + (py - 21) + 'px) scale(' + scale + ')';
-        button.style.opacity = .66 + front * .34;
+        button.style.transform = 'translate(' + (px - 14) + 'px, ' + (py - (overlaps ? 15 : labelHeight / 2)) + 'px) scale(' + scale + ')';
+        button.style.opacity = (.66 + front * .34) * Math.min(1, Math.max(0, revealProgress * 2.5 - 1 + front * .4));
         button.style.zIndex = Math.round(front * 100);
       }
     }
@@ -981,11 +1266,19 @@
             yaw = (yaw + step * .00012) % fullTurn;
             drawSky(time);
           }
-        } else if (showingSky && skyOpenedAt !== null && time - skyOpenedAt <= skyRevealDuration + 48) {
+        } else if (!motionPaused && !wishDialog.open) {
           drawSky(time);
         }
       }
       requestAnimationFrame(animateSky);
+    }
+
+    function measureNames() {
+      for (const { button } of points) button.classList.remove('is-distant');
+      for (const point of points) {
+        point.labelWidth = point.button.offsetWidth;
+        point.labelHeight = point.button.offsetHeight;
+      }
     }
 
     function renderWishes(wishes) {
@@ -1025,9 +1318,11 @@
           updateMotion();
         });
         fragment.append(button);
-        return { button, labelWidth: Math.min(270, 23 + name.length * 9), ...onSphere(index, wishes.length) };
+        return { button, ...onSphere(index, wishes.length) };
       });
       sky.replaceChildren(fragment);
+      measureNames();
+      document.fonts.ready.then(() => { measureNames(); drawSky(); });
       sky.classList.add('has-wishes');
       statusText.textContent = matchMedia('(hover: hover)').matches
         ? 'Kéo để xoay bầu trời · Rê lên tên để đọc lời chúc'
@@ -1117,6 +1412,7 @@
       width = size.width || 1;
       height = size.height || 1;
       focal = Math.max(width * .45, height * .48);
+      measureNames();
       if (context) {
         const density = Math.min(devicePixelRatio || 1, 1.5);
         canvas.width = Math.round(width * density);
@@ -1128,6 +1424,9 @@
 
     reducedMotion.addEventListener('change', event => {
       motionPaused = event.matches;
+      trail.length = 0;
+      pulse = 0;
+      drawSky();
       coastYaw = coastPitch = 0;
       updateMotion();
     });
@@ -1136,22 +1435,25 @@
         skyOpenedAt = performance.now();
         document.body.classList.add('sky-entered');
       }
+      drawSky();
     }, { once: true });
     thanks.addEventListener('close', updateMotion);
     wishDialog.addEventListener('close', updateMotion);
     const audio = document.getElementById('skyAudio');
+    sampleMusic();
+    document.addEventListener('pointerdown', startAudio, { once: true });
     function startAudio() {
       if (audio.paused) audio.play().catch(error => console.warn('Không phát được nhạc nền:', error));
     }
     document.getElementById('enterSkyForm').addEventListener('submit', startAudio, { once: true });
 
     const giftDuration = 3000;
-    const lidDuration = 420;
+    const lidDuration = 600;
     const giftBurst = document.getElementById('giftBurst');
     for (let index = 0; index < 34; index += 1) {
       const spark = document.createElement('span');
       const angle = index * goldenAngle;
-      const distance = 68 + index % 8 * 11;
+      const distance = 110 + index % 8 * 26;
       spark.className = 'gift-particle';
       spark.style.setProperty('--particle-x', Math.round(Math.cos(angle) * distance) + 'px');
       spark.style.setProperty('--particle-y', Math.round(Math.sin(angle) * distance * .85 - 40) + 'px');
@@ -1163,10 +1465,12 @@
     function openGift() {
       if (!gift.open || gift.classList.contains('is-opening')) return;
       clearTimeout(giftTimer);
+      openingAt = performance.now();
       gift.classList.add('is-opening');
       setTimeout(() => {
         gift.close();
         thanks.showModal();
+        drawSky();
         updateMotion();
       }, motionPaused ? 0 : lidDuration);
     }
